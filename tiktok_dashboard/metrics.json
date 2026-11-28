@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-28T16:59:03.409835Z",
+  "generated_at_utc": "2026-11-28T20:11:59.434554Z",
   "followers": 9,
   "followers_checked_at_utc": "2026-11-28T16:59:03.409835Z",
   "followers_source": "public_tiktok_profile",
@@ -150,13 +150,28 @@
       "followers": 9
     }
   ],
-  "posted_confirmed": 34,
-  "posted_24h": 1,
-  "pending": 1,
+  "posted_confirmed": 35,
+  "posted_24h": 2,
+  "pending": 0,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-11-28T16:59:03.409835Z",
+  "posting_status_checked_at_utc": "2026-11-28T20:11:59.434554Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
+    {
+      "id": "6b0b084122774eb99f07dff3",
+      "status": "sent",
+      "url": "https://tiktok.com/@photofiver.photof/video/7713267952941911335",
+      "sent_at_utc": "2026-11-28T17:00:34.005Z",
+      "concept": "new ai cat 20261128 s05 making smoothie",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "views": 151,
+        "saves": null
+      },
+      "engagement_checked_at_utc": "2026-11-28T20:11:59.434554Z"
+    },
     {
       "id": "6b0a1b6223fb5b7700036fe7",
       "status": "sent",
@@ -170,7 +185,7 @@
         "views": 195,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
+      "engagement_checked_at_utc": "2026-11-28T20:11:59.434554Z"
     },
     {
       "id": "6b09437f658222306cf8b6a1",
@@ -182,10 +197,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 205,
+        "views": 206,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
+      "engagement_checked_at_utc": "2026-11-28T20:11:59.434554Z"
     },
     {
       "id": "6b087ceef0a96d0f217f61b4",
@@ -200,7 +215,7 @@
         "views": 226,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
+      "engagement_checked_at_utc": "2026-11-28T20:11:59.434554Z"
     },
     {
       "id": "6b07eebe63939e1d00862f50",
@@ -215,7 +230,7 @@
         "views": 195,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
+      "engagement_checked_at_utc": "2026-11-28T20:11:59.434554Z"
     },
     {
       "id": "6b072c43f5be12bac95ea52a",
@@ -666,15 +681,6 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
-    },
-    {
-      "id": "6b0b084122774eb99f07dff3",
-      "status": "sending",
-      "url": null,
-      "sent_at_utc": null,
-      "concept": "new ai cat 20261128 s05 making smoothie",
-      "engagement": null,
-      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -684,14 +690,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 6,
+    "likes": 5,
     "comments": 0,
     "shares": 0,
-    "views": 1032,
+    "views": 973,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-11-28T16:59:03.409835Z",
+    "last_checked_at_utc": "2026-11-28T20:11:59.434554Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
