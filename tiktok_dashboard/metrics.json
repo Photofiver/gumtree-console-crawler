@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-28T12:13:59.423196Z",
+  "generated_at_utc": "2026-11-28T16:59:03.409835Z",
   "followers": 9,
-  "followers_checked_at_utc": "2026-11-28T12:13:59.423196Z",
+  "followers_checked_at_utc": "2026-11-28T16:59:03.409835Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -152,9 +152,9 @@
   ],
   "posted_confirmed": 34,
   "posted_24h": 1,
-  "pending": 0,
+  "pending": 1,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-11-28T03:29:13.468934Z",
+  "posting_status_checked_at_utc": "2026-11-28T16:59:03.409835Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
     {
@@ -170,7 +170,7 @@
         "views": 195,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T12:13:59.423196Z"
+      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
     },
     {
       "id": "6b09437f658222306cf8b6a1",
@@ -182,10 +182,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 204,
+        "views": 205,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T12:13:59.423196Z"
+      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
     },
     {
       "id": "6b087ceef0a96d0f217f61b4",
@@ -200,7 +200,7 @@
         "views": 226,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T12:13:59.423196Z"
+      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
     },
     {
       "id": "6b07eebe63939e1d00862f50",
@@ -215,7 +215,7 @@
         "views": 195,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T12:13:59.423196Z"
+      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
     },
     {
       "id": "6b072c43f5be12bac95ea52a",
@@ -230,7 +230,7 @@
         "views": 211,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-28T12:13:59.423196Z"
+      "engagement_checked_at_utc": "2026-11-28T16:59:03.409835Z"
     },
     {
       "id": "6b06316ac4ff71faa8213eaa",
@@ -666,6 +666,15 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
+    },
+    {
+      "id": "6b0b084122774eb99f07dff3",
+      "status": "sending",
+      "url": null,
+      "sent_at_utc": null,
+      "concept": "new ai cat 20261128 s05 making smoothie",
+      "engagement": null,
+      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -678,11 +687,11 @@
     "likes": 6,
     "comments": 0,
     "shares": 0,
-    "views": 1031,
+    "views": 1032,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-11-28T12:13:59.423196Z",
+    "last_checked_at_utc": "2026-11-28T16:59:03.409835Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
