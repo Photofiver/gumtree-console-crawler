@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-29T08:52:59.383304Z",
+  "generated_at_utc": "2026-11-29T16:59:42.662571Z",
   "followers": 10,
-  "followers_checked_at_utc": "2026-11-29T08:52:59.383304Z",
+  "followers_checked_at_utc": "2026-11-29T16:59:42.662571Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -156,6 +156,10 @@
     {
       "utc": "2026-11-29T07:40:14.480305Z",
       "followers": 10
+    },
+    {
+      "utc": "2026-11-29T16:59:42.662571Z",
+      "followers": 10
     }
   ],
   "posted_confirmed": 36,
@@ -172,13 +176,13 @@
       "sent_at_utc": "2026-11-29T07:41:34.613Z",
       "concept": "new ai cat 20261129 s00 making paper plane",
       "engagement": {
-        "likes": 0,
+        "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 63,
+        "views": 197,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
+      "engagement_checked_at_utc": "2026-11-29T16:59:42.662571Z"
     },
     {
       "id": "6b0b084122774eb99f07dff3",
@@ -190,10 +194,10 @@
         "likes": 0,
         "comments": 0,
         "shares": 0,
-        "views": 213,
+        "views": 218,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
+      "engagement_checked_at_utc": "2026-11-29T16:59:42.662571Z"
     },
     {
       "id": "6b0a1b6223fb5b7700036fe7",
@@ -205,10 +209,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 195,
+        "views": 196,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
+      "engagement_checked_at_utc": "2026-11-29T16:59:42.662571Z"
     },
     {
       "id": "6b09437f658222306cf8b6a1",
@@ -220,10 +224,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 207,
+        "views": 208,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
+      "engagement_checked_at_utc": "2026-11-29T16:59:42.662571Z"
     },
     {
       "id": "6b087ceef0a96d0f217f61b4",
@@ -238,7 +242,7 @@
         "views": 226,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
+      "engagement_checked_at_utc": "2026-11-29T16:59:42.662571Z"
     },
     {
       "id": "6b07eebe63939e1d00862f50",
@@ -713,14 +717,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 5,
+    "likes": 7,
     "comments": 0,
     "shares": 0,
-    "views": 904,
+    "views": 1045,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-11-29T08:52:59.383304Z",
+    "last_checked_at_utc": "2026-11-29T16:59:42.662571Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
