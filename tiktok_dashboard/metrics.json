@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-29T07:40:14.480305Z",
+  "generated_at_utc": "2026-11-29T08:52:59.383304Z",
   "followers": 10,
-  "followers_checked_at_utc": "2026-11-29T07:40:14.480305Z",
+  "followers_checked_at_utc": "2026-11-29T08:52:59.383304Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -158,13 +158,28 @@
       "followers": 10
     }
   ],
-  "posted_confirmed": 35,
-  "posted_24h": 1,
-  "pending": 1,
+  "posted_confirmed": 36,
+  "posted_24h": 2,
+  "pending": 0,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-11-29T07:40:14.480305Z",
+  "posting_status_checked_at_utc": "2026-11-29T08:52:59.383304Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
+    {
+      "id": "6b0bd6c76deb64435115bbfa",
+      "status": "sent",
+      "url": "https://tiktok.com/@photofiver.photof/video/7713494943037213991",
+      "sent_at_utc": "2026-11-29T07:41:34.613Z",
+      "concept": "new ai cat 20261129 s00 making paper plane",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "views": 63,
+        "saves": null
+      },
+      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
+    },
     {
       "id": "6b0b084122774eb99f07dff3",
       "status": "sent",
@@ -178,7 +193,7 @@
         "views": 213,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T07:40:14.480305Z"
+      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
     },
     {
       "id": "6b0a1b6223fb5b7700036fe7",
@@ -193,7 +208,7 @@
         "views": 195,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T07:40:14.480305Z"
+      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
     },
     {
       "id": "6b09437f658222306cf8b6a1",
@@ -208,7 +223,7 @@
         "views": 207,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T07:40:14.480305Z"
+      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
     },
     {
       "id": "6b087ceef0a96d0f217f61b4",
@@ -223,7 +238,7 @@
         "views": 226,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-29T07:40:14.480305Z"
+      "engagement_checked_at_utc": "2026-11-29T08:52:59.383304Z"
     },
     {
       "id": "6b07eebe63939e1d00862f50",
@@ -689,15 +704,6 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
-    },
-    {
-      "id": "6b0bd6c76deb64435115bbfa",
-      "status": "sending",
-      "url": null,
-      "sent_at_utc": null,
-      "concept": "new ai cat 20261129 s00 making paper plane",
-      "engagement": null,
-      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -710,11 +716,11 @@
     "likes": 5,
     "comments": 0,
     "shares": 0,
-    "views": 1037,
+    "views": 904,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-11-29T07:40:14.480305Z",
+    "last_checked_at_utc": "2026-11-29T08:52:59.383304Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
