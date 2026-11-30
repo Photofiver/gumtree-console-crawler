@@ -39,6 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --upgrade gradio_client
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          python3 -m pip install 'transformers>=4.48,<5' pillow
           # GitHub Ubuntu runners normally include FFmpeg; avoid a slow apt update
           # during every scheduled slot. Install only if either binary is missing.
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
