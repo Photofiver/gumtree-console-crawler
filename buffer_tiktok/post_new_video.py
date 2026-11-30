@@ -243,11 +243,17 @@ def main():
         state["buffer_channel_id"] = cached_id
         state["buffer_channel_last_verified_utc"] = now.isoformat()
     channel_id = cached_id
-    source, sha = available[0]
-    finished = ready_video(source)
-    if not passes_visual_quality(finished):
-        print("No publication: candidate did not pass visual screening.", flush=True)
+    # Prefer the latest original; a rejected old cartoon must not block the queue.
+    selected = None
+    for source, sha in reversed(available[-3:]):
+        finished = ready_video(source)
+        if passes_visual_quality(finished):
+            selected = (source, sha, finished)
+            break
+    if selected is None:
+        print("No publication: no candidate passed visual screening.", flush=True)
         return
+    source, sha, finished = selected
     url = "https://raw.githubusercontent.com/" + REPO + "/main/" + str(finished.relative_to(ROOT))
     caption = make_caption(source)
     print("New video-specific caption:", caption, flush=True)
