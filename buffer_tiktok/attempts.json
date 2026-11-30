@@ -251,8 +251,14 @@
       "attempted_at": "2026-11-29T07:39:50.404145+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b0bd6c76deb64435115bbfa"
+    },
+    "cde1bdcb06e66260bb470b39d76e5efae900de64c750c2ec50b6dd0745454217": {
+      "source": "social_videos/new-ai-cat-20261130-s00-practicing-tai-chi.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/new-ai-cat-20261130-s00-practicing-tai-chi.mp4",
+      "attempted_at": "2026-11-30T08:38:17.063620+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
-  "buffer_channel_last_verified_utc": "2026-11-28T16:58:39.904553+00:00"
+  "buffer_channel_last_verified_utc": "2026-11-30T08:38:17.063620+00:00"
 }
