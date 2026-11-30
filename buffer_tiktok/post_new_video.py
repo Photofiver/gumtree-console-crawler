@@ -145,6 +145,48 @@ def is_eligible_original_story(meta):
             and 2.8 <= float(meta.get("source_original_video_seconds", 0)) <= 8.0
             and len(str(meta.get("source_original_sha256", ""))) == 64)
 
+def passes_visual_quality(source):
+    """Conservative visual screening; never publish if the model cannot check."""
+    import tempfile
+    try:
+        import torch
+        from PIL import Image
+        from transformers import CLIPModel, CLIPProcessor
+        model_id = "openai/clip-vit-base-patch32"
+        model = CLIPModel.from_pretrained(model_id).eval()
+        processor = CLIPProcessor.from_pretrained(model_id)
+        labels = [
+            "a lifelike photograph of a real furry domestic cat with realistic feline anatomy",
+            "a cartoon drawing of an anthropomorphic cat with oversized eyes",
+            "a stylized 3D animated toy cat or mascot",
+            "a flat illustration or children's animated cat character",
+        ]
+        with tempfile.TemporaryDirectory(prefix="cat-visual-review-") as tmp:
+            frames = Path(tmp)
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(source),
+                            "-vf", "fps=2,scale=384:-2", "-frames:v", "50",
+                            str(frames / "%03d.jpg")], check=True, timeout=60)
+            paths = sorted(frames.glob("*.jpg"))
+            if len(paths) < 12:
+                return False
+            for start in range(0, len(paths), 8):
+                images = []
+                for p in paths[start:start+8]:
+                    with Image.open(p) as im:
+                        images.append(im.convert("RGB"))
+                inputs = processor(text=labels, images=images, return_tensors="pt", padding=True)
+                with torch.inference_mode():
+                    scores = model(**inputs).logits_per_image.softmax(dim=1)
+                if not bool((scores[:, 0] >= 0.80).all()):
+                    print("VISUAL_REJECT_NON_PHOTOREALISTIC", source.name, flush=True)
+                    return False
+        print("VISUAL_SCREEN_PASSED", source.name, flush=True)
+        return True
+    except Exception as exc:
+        print("VISUAL_SCREEN_UNAVAILABLE_NO_PUBLICATION", type(exc).__name__, flush=True)
+        return False
+
+
 def main():
     key = os.getenv("BUFFER_API_KEY", "").strip()
     channel_id = os.getenv("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
@@ -203,6 +245,9 @@ def main():
     channel_id = cached_id
     source, sha = available[0]
     finished = ready_video(source)
+    if not passes_visual_quality(finished):
+        print("No publication: candidate did not pass visual screening.", flush=True)
+        return
     url = "https://raw.githubusercontent.com/" + REPO + "/main/" + str(finished.relative_to(ROOT))
     caption = make_caption(source)
     print("New video-specific caption:", caption, flush=True)
