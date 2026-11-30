@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-30T08:38:42.575041Z",
+  "generated_at_utc": "2026-11-30T12:51:58.143878Z",
   "followers": 10,
-  "followers_checked_at_utc": "2026-11-30T08:38:42.575041Z",
+  "followers_checked_at_utc": "2026-11-30T12:51:58.143878Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -170,13 +170,28 @@
       "followers": 10
     }
   ],
-  "posted_confirmed": 36,
-  "posted_24h": 0,
-  "pending": 1,
+  "posted_confirmed": 37,
+  "posted_24h": 1,
+  "pending": 0,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-11-30T08:38:42.575041Z",
+  "posting_status_checked_at_utc": "2026-11-30T12:51:58.143878Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
+    {
+      "id": "6b0d35fb5f81e331a98ff7ed",
+      "status": "sent",
+      "url": "https://tiktok.com/@photofiver.photof/video/7713881120986778913",
+      "sent_at_utc": "2026-11-30T08:40:02.303Z",
+      "concept": "new ai cat 20261130 s00 practicing tai chi",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "views": 168,
+        "saves": null
+      },
+      "engagement_checked_at_utc": "2026-11-30T12:51:58.143878Z"
+    },
     {
       "id": "6b0bd6c76deb64435115bbfa",
       "status": "sent",
@@ -187,10 +202,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 200,
+        "views": 201,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-30T08:38:42.575041Z"
+      "engagement_checked_at_utc": "2026-11-30T12:51:58.143878Z"
     },
     {
       "id": "6b0b084122774eb99f07dff3",
@@ -205,7 +220,7 @@
         "views": 218,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-30T08:38:42.575041Z"
+      "engagement_checked_at_utc": "2026-11-30T12:51:58.143878Z"
     },
     {
       "id": "6b0a1b6223fb5b7700036fe7",
@@ -220,7 +235,7 @@
         "views": 197,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-30T08:38:42.575041Z"
+      "engagement_checked_at_utc": "2026-11-30T12:51:58.143878Z"
     },
     {
       "id": "6b09437f658222306cf8b6a1",
@@ -235,7 +250,7 @@
         "views": 208,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-11-30T08:38:42.575041Z"
+      "engagement_checked_at_utc": "2026-11-30T12:51:58.143878Z"
     },
     {
       "id": "6b087ceef0a96d0f217f61b4",
@@ -716,15 +731,6 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
-    },
-    {
-      "id": "6b0d35fb5f81e331a98ff7ed",
-      "status": "sending",
-      "url": null,
-      "sent_at_utc": null,
-      "concept": "new ai cat 20261130 s00 practicing tai chi",
-      "engagement": null,
-      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -734,14 +740,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 7,
+    "likes": 6,
     "comments": 0,
     "shares": 0,
-    "views": 1049,
+    "views": 992,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-11-30T08:38:42.575041Z",
+    "last_checked_at_utc": "2026-11-30T12:51:58.143878Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
