@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T19:27:45.486685Z",
+  "generated_at_utc": "2026-12-01T20:09:16.427584Z",
   "followers": 10,
-  "followers_checked_at_utc": "2026-12-01T19:27:45.486685Z",
+  "followers_checked_at_utc": "2026-12-01T20:09:16.427584Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -188,9 +188,9 @@
   ],
   "posted_confirmed": 37,
   "posted_24h": 0,
-  "pending": 0,
+  "pending": 1,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-11-30T12:51:58.143878Z",
+  "posting_status_checked_at_utc": "2026-12-01T20:09:16.427584Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
     {
@@ -206,7 +206,7 @@
         "views": 199,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-01T19:27:45.486685Z"
+      "engagement_checked_at_utc": "2026-12-01T20:09:16.427584Z"
     },
     {
       "id": "6b0bd6c76deb64435115bbfa",
@@ -221,7 +221,7 @@
         "views": 204,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-01T19:27:45.486685Z"
+      "engagement_checked_at_utc": "2026-12-01T20:09:16.427584Z"
     },
     {
       "id": "6b0b084122774eb99f07dff3",
@@ -236,7 +236,7 @@
         "views": 219,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-01T19:27:45.486685Z"
+      "engagement_checked_at_utc": "2026-12-01T20:09:16.427584Z"
     },
     {
       "id": "6b0a1b6223fb5b7700036fe7",
@@ -251,7 +251,7 @@
         "views": 198,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-01T19:27:45.486685Z"
+      "engagement_checked_at_utc": "2026-12-01T20:09:16.427584Z"
     },
     {
       "id": "6b09437f658222306cf8b6a1",
@@ -266,7 +266,7 @@
         "views": 210,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-01T19:27:45.486685Z"
+      "engagement_checked_at_utc": "2026-12-01T20:09:16.427584Z"
     },
     {
       "id": "6b087ceef0a96d0f217f61b4",
@@ -747,6 +747,15 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
+    },
+    {
+      "id": "6b0f294d306cdf2338e9aab1",
+      "status": "sending",
+      "url": null,
+      "sent_at_utc": null,
+      "concept": "new ai cat 20261201 s00 planting tulip",
+      "engagement": null,
+      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -763,7 +772,7 @@
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-01T19:27:45.486685Z",
+    "last_checked_at_utc": "2026-12-01T20:09:16.427584Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
