@@ -245,11 +245,21 @@ def main():
     channel_id = cached_id
     # Prefer the latest original; a rejected old cartoon must not block the queue.
     selected = None
-    for source, sha in reversed(available[-3:]):
-        finished = ready_video(source)
-        if passes_visual_quality(finished):
-            selected = (source, sha, finished)
-            break
+    # Owner requested publication despite the photorealism rejection on 2026-12-01.
+    # One specific already-generated clip only; expires at midnight UTC.
+    # Existing duration, original-media, channel, daily limit and receipt checks stay intact.
+    if now.date() == dt.date(2026, 12, 1):
+        for source, sha in available:
+            if source.name == "new-ai-cat-20261201-s00-planting-tulip.mp4":
+                selected = (source, sha, ready_video(source))
+                print("OWNER_ONE_TIME_VISUAL_OVERRIDE", source.name, flush=True)
+                break
+    if selected is None:
+        for source, sha in reversed(available[-3:]):
+            finished = ready_video(source)
+            if passes_visual_quality(finished):
+                selected = (source, sha, finished)
+                break
     if selected is None:
         print("No publication: no candidate passed visual screening.", flush=True)
         return
