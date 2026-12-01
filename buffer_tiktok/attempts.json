@@ -258,8 +258,14 @@
       "attempted_at": "2026-11-30T08:38:17.063620+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b0d35fb5f81e331a98ff7ed"
+    },
+    "ff7e00e104d17730cf30d3a94d90c3a6935f32a92c65ce501909dfbdf79017ac": {
+      "source": "social_videos/new-ai-cat-20261201-s00-planting-tulip.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/new-ai-cat-20261201-s00-planting-tulip.mp4",
+      "attempted_at": "2026-12-01T20:08:42.515522+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
-  "buffer_channel_last_verified_utc": "2026-11-30T08:38:17.063620+00:00"
+  "buffer_channel_last_verified_utc": "2026-12-01T20:08:42.515522+00:00"
 }
