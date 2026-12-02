@@ -1,0 +1,28 @@
+{
+  "generated_with": [
+    "Raphael MiniMax H3 Turbo text-to-video",
+    "FFmpeg motion interpolation"
+  ],
+  "unique_original_shots": 1,
+  "quota_rescue_slow_motion": true,
+  "source_original_video_seconds": 3.75,
+  "source_original_sha256": "8b40abb08018906f8a46a32fd1fd0dc0dc19fe66aadd4dce1ef3623d87e914ec",
+  "no_repeated_or_looped_footage": true,
+  "original_text_to_video": true,
+  "no_stock_footage": true,
+  "no_added_text_or_subtitles": true,
+  "no_audio_verified": true,
+  "concept": "ginger cat rolling flour with a tiny rolling pin",
+  "caption": "The baker is taking his job very seriously. 🐾 #CatTok #GingerCat #FunnyCats #AIGenerated",
+  "utc_day": "20261202",
+  "scheduled_slot": 13,
+  "usage": "Personal and noncommercial only. No paid promotion or monetization.",
+  "validation": {
+    "seconds": 8.08,
+    "width": 720,
+    "height": 1280,
+    "fps": 25,
+    "audio_tracks": 0,
+    "codec": "h264"
+  }
+}
