@@ -254,14 +254,6 @@ def main():
                 selected = (source, sha, ready_video(source))
                 print("OWNER_ONE_TIME_VISUAL_OVERRIDE", source.name, flush=True)
                 break
-    # One-time owner review of this exact noncommercial clip only (2026-12-02 UTC).
-    if selected is None and now.date() == dt.date(2026, 12, 2):
-        for source, sha in available:
-            if (source.name == "new-ai-cat-20261202-s13-rolling-pin.mp4"
-                    and sha == "84fcdb1c1a2d24624f63d28d42459668eae1b8b59ca3381d34b213adfab2d516"):
-                selected = (source, sha, ready_video(source))
-                print("OWNER_ONE_TIME_VISUAL_OVERRIDE_ROLLING_PIN", source.name, flush=True)
-                break
     if selected is None:
         for source, sha in reversed(available[-3:]):
             finished = ready_video(source)
