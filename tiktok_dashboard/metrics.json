@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-02T21:42:08.086263Z",
+  "generated_at_utc": "2026-12-02T21:48:28.511524Z",
   "followers": 10,
-  "followers_checked_at_utc": "2026-12-02T21:42:08.086263Z",
+  "followers_checked_at_utc": "2026-12-02T21:48:28.511524Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -200,9 +200,9 @@
   ],
   "posted_confirmed": 38,
   "posted_24h": 0,
-  "pending": 0,
+  "pending": 1,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-12-02T02:01:06.117995Z",
+  "posting_status_checked_at_utc": "2026-12-02T21:48:28.511524Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
     {
@@ -218,7 +218,7 @@
         "views": 186,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-02T21:42:08.086263Z"
+      "engagement_checked_at_utc": "2026-12-02T21:48:28.511524Z"
     },
     {
       "id": "6b0d35fb5f81e331a98ff7ed",
@@ -233,7 +233,7 @@
         "views": 201,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-02T21:42:08.086263Z"
+      "engagement_checked_at_utc": "2026-12-02T21:48:28.511524Z"
     },
     {
       "id": "6b0bd6c76deb64435115bbfa",
@@ -248,7 +248,7 @@
         "views": 204,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-02T21:42:08.086263Z"
+      "engagement_checked_at_utc": "2026-12-02T21:48:28.511524Z"
     },
     {
       "id": "6b0b084122774eb99f07dff3",
@@ -263,7 +263,7 @@
         "views": 220,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-02T21:42:08.086263Z"
+      "engagement_checked_at_utc": "2026-12-02T21:48:28.511524Z"
     },
     {
       "id": "6b0a1b6223fb5b7700036fe7",
@@ -278,7 +278,7 @@
         "views": 199,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-02T21:42:08.086263Z"
+      "engagement_checked_at_utc": "2026-12-02T21:48:28.511524Z"
     },
     {
       "id": "6b09437f658222306cf8b6a1",
@@ -774,6 +774,15 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
+    },
+    {
+      "id": "6b109207db5c55cc6afd209c",
+      "status": "sending",
+      "url": null,
+      "sent_at_utc": null,
+      "concept": "new ai cat 20261202 s13 rolling pin",
+      "engagement": null,
+      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -790,7 +799,7 @@
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-02T21:42:08.086263Z",
+    "last_checked_at_utc": "2026-12-02T21:48:28.511524Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
