@@ -7,12 +7,15 @@ on:
     - cron: '23,43 0,8,16 * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/silent-ai-cat-every-96-minutes.yml'
       - 'buffer_tiktok/generate_silent_ai_cat.py'
       - 'buffer_tiktok/test_generate_silent_ai_cat.py'
       - 'buffer_tiktok/post_new_video.py'
       - 'buffer_tiktok/test_post_new_video.py'
+      - 'social_videos/new-ai-cat-*.mp4'
+      - 'social_videos/new-ai-cat-*.json'
 permissions:
   contents: write
 concurrency:
@@ -35,10 +38,9 @@ jobs:
           python-version: '3.11'
       - name: Sync latest generated clips and publication receipts before this slot
         run: git pull --ff-only origin main
-      - name: Install free AI video generator and video tools
+      - name: Install existing publisher visual screening and video tools
         run: |
           set -euo pipefail
-          python3 -m pip install --upgrade gradio_client
           python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
           python3 -m pip install 'transformers>=4.48,<5' pillow
           # GitHub Ubuntu runners normally include FFmpeg; avoid a slow apt update
@@ -51,12 +53,32 @@ jobs:
         run: |
           python3 -m py_compile buffer_tiktok/generate_silent_ai_cat.py buffer_tiktok/post_new_video.py buffer_tiktok/captions.py
           python3 -m unittest discover -s buffer_tiktok -p 'test_*.py' -v
+      - name: Send a ready clip to approved TikTok before running the generator
+        id: publish_existing
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The publisher reserves each post in this file before sending.
+          # Any reservation, including an uncertain send, blocks a second send in this run.
+          before=$(git hash-object buffer_tiktok/attempts.json)
+          python3 -u buffer_tiktok/post_new_video.py
+          after=$(git hash-object buffer_tiktok/attempts.json)
+          if [[ "$before" != "$after" ]]; then
+            echo "attempted=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "attempted=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install free AI video generator only when still needed
+        if: steps.publish_existing.outputs.attempted == 'false'
+        run: python3 -m pip install --upgrade gradio_client
       - name: Generate new photorealistic AI cat performing a human action (silent, no titles)
+        if: steps.publish_existing.outputs.attempted == 'false'
         id: create
         continue-on-error: true
         shell: bash
         run: python3 -u buffer_tiktok/generate_silent_ai_cat.py
       - name: Save only validated newly generated original AI media and metadata
+        if: steps.publish_existing.outputs.attempted == 'false'
         shell: bash
         run: |
           set -euo pipefail
@@ -80,7 +102,8 @@ jobs:
             git pull --rebase origin main
           done
           test "$pushed" = true
-      - name: Submit ONE unpublished AI cat clip to approved TikTok through Buffer
+      - name: Submit ONE newly available AI cat clip to approved TikTok through Buffer
+        if: steps.publish_existing.outputs.attempted == 'false'
         shell: bash
         run: |
           set -euo pipefail
@@ -90,8 +113,11 @@ jobs:
         if: always()
         env:
           GENERATION_OUTCOME: ${{ steps.create.outcome }}
+          READY_ATTEMPTED: ${{ steps.publish_existing.outputs.attempted }}
         run: |
-          if [ "$GENERATION_OUTCOME" != "success" ]; then
+          if [ "$READY_ATTEMPTED" = "true" ]; then
+            echo 'A ready clip was handled before generation. Check Buffer/TikTok for confirmed delivery.' >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$GENERATION_OUTCOME" = "failure" ]; then
             echo 'No AI video generated in this slot. Quota or model unavailability. Old media never reused.' >> "$GITHUB_STEP_SUMMARY"
           fi
           echo 'RECOVERY: maximum 3 original 8+ second cat stories/day; no old 3-second clips. This does not guarantee TikTok distribution.' >> "$GITHUB_STEP_SUMMARY"
