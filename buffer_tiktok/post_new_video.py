@@ -9,6 +9,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -22,6 +23,7 @@ else:
 
 ROOT = Path(__file__).resolve().parent.parent
 RECEIPTS = ROOT / "buffer_tiktok" / "attempts.json"
+SEASONAL_REVIEW = ROOT / "buffer_tiktok" / "approved_seasonal.json"
 REPO = "Photofiver/gumtree-console-crawler"
 API = "https://api.buffer.com"
 MAX_PER_24H = 3  # Temporary reach-recovery cap; restore only after real TikTok reach is verified
@@ -106,14 +108,16 @@ def ffprobe(path):
         ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
         text=True))
 
-def ready_video(source):
+def ready_video(source, minimum_seconds=None, require_silent=False):
     info = ffprobe(source)
+    if require_silent and any(s.get("codec_type") == "audio" for s in info["streams"]):
+        raise RuntimeError("Seasonal clips must be silent")
     stream = next(s for s in info["streams"] if s.get("codec_type") == "video")
     duration = float(info["format"]["duration"])
     fps_parts = stream.get("avg_frame_rate", "0/1").split("/")
     fps = float(fps_parts[0]) / float(fps_parts[1])
-    if duration < MIN_PUBLISH_SECONDS or duration > 600:
-        raise RuntimeError("Recovery mode: reject short clips below 8 seconds")
+    if duration < (MIN_PUBLISH_SECONDS if minimum_seconds is None else minimum_seconds) or duration > 600:
+        raise RuntimeError("Video shorter than permitted for this publication")
     if fps >= 23 and fps <= 60 and stream.get("codec_name") == "h264":
         return source
     target = ROOT / "social_videos" / "buffer-ready" / source.name
@@ -193,6 +197,37 @@ def current_seasonal_window(source: Path, today: dt.date):
     return not is_seasonal or parts[3] == today.strftime("%Y%m%d")
 
 
+def approved_seasonal_candidate(today, attempts):
+    """Return only today's independently reviewed, content-addressed asset."""
+    if not dt.date(2026, 12, 3) <= today <= dt.date(2026, 12, 25):
+        return None
+    stamp = today.strftime("%Y%m%d")
+    slot = "11" if today == dt.date(2026, 12, 3) else "10"
+    prefix = f"new-ai-cat-{stamp}-s{slot}-christmas-"
+    if any(prefix in str(a.get("source", "")) for a in attempts.values()):
+        return None  # includes a pending or unconfirmed send
+    try:
+        d = json.loads(SEASONAL_REVIEW.read_text(encoding="utf-8"))
+        if not isinstance(d, dict) or d.get("date") != today.isoformat() or d.get("review") != "realistic":
+            return None
+        rel = str(d.get("path", ""))
+        stem = re.escape(prefix) + r"[a-z0-9][a-z0-9-]*"
+        if not re.fullmatch(r"social_videos/(?:" + stem + r"\.mp4|story-parts/" + stem + r"/shot[0-9]{2}\.mp4)", rel):
+            return None
+        clip = ROOT / rel
+        if not clip.is_file() or not clip.resolve().is_relative_to((ROOT / "social_videos").resolve()):
+            return None
+        digest = hashlib.sha256(clip.read_bytes()).hexdigest()
+        if d.get("sha256") != digest or digest in attempts:
+            return None
+        caption = str(d.get("caption", "")).strip()
+        if not caption or len(caption) > 1900 or not caption.isascii() or "#AIGenerated" not in caption:
+            return None
+        return clip, digest, caption
+    except (OSError, ValueError, TypeError):
+        return None
+
+
 def main():
     key = os.getenv("BUFFER_API_KEY", "").strip()
     channel_id = os.getenv("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
@@ -213,14 +248,15 @@ def main():
     if recent >= MAX_PER_24H:
         print("RECOVERY LIMIT: 3 API attempts in rolling 24 hours. Avoids high-volume zero-view uploads.")
         return
+    festive = approved_seasonal_candidate(now.date(), attempts)
     # Old 3-second clips stay on disk as an audit trail but must NEVER be
     # uploaded during reach recovery. Use only validated new multi-shot films.
     sources = sorted((ROOT / "social_videos").glob("new-ai-cat-*.mp4"))
     available = []
     for src in sources:
         # Seasonal episodes are specific to their dates, not a holiday backlog.
-        if not current_seasonal_window(src, now.date()):
-            continue
+        if "-christmas-" in src.stem:
+            continue  # festive series is released by exact visual review, not CLIP
         sidecar = src.with_suffix(".json")
         if not sidecar.exists():
             continue
@@ -237,7 +273,7 @@ def main():
         sha = hashlib.sha256(src.read_bytes()).hexdigest()
         if sha not in attempts:
             available.append((src, sha))
-    if not available:
+    if not available and not festive:
         print("NO NEW AI VIDEO: existing clips will never be reposted.")
         return
     last = state.get("buffer_channel_last_verified_utc")
@@ -255,6 +291,11 @@ def main():
     channel_id = cached_id
     # Prefer the latest original; a rejected old cartoon must not block the queue.
     selected = None
+    reviewed_caption = None
+    if festive:
+        clip, digest, reviewed_caption = festive
+        selected = (clip, digest, ready_video(clip, minimum_seconds=3.0, require_silent=True))
+        print("APPROVED_SEASONAL_REVIEW_MATCHED", clip.name, flush=True)
     # Owner requested publication despite the photorealism rejection on 2026-12-01.
     # One specific already-generated clip only; expires at midnight UTC.
     # Existing duration, original-media, channel, daily limit and receipt checks stay intact.
@@ -275,7 +316,7 @@ def main():
         return
     source, sha, finished = selected
     url = "https://raw.githubusercontent.com/" + REPO + "/main/" + str(finished.relative_to(ROOT))
-    caption = make_caption(source)
+    caption = reviewed_caption or make_caption(source)
     print("New video-specific caption:", caption, flush=True)
     attempts[sha] = {
         "source": str(source.relative_to(ROOT)),

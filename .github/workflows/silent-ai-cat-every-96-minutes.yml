@@ -16,6 +16,7 @@ on:
       - 'buffer_tiktok/test_generate_silent_ai_cat.py'
       - 'buffer_tiktok/post_new_video.py'
       - 'buffer_tiktok/test_post_new_video.py'
+      - 'buffer_tiktok/approved_seasonal.json'
       - 'social_videos/new-ai-cat-*.mp4'
       - 'social_videos/new-ai-cat-*.json'
 permissions:

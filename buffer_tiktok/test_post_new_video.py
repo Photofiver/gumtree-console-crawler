@@ -13,6 +13,42 @@ class BufferTiktokSafetyTests(unittest.TestCase):
         self.assertTrue(pub.current_seasonal_window(
             Path("new-ai-cat-20261203-s10-doing-yoga.mp4"), dt.date(2026, 12, 26)))
 
+    def test_reviewed_seasonal_exact_date_hash_and_no_second_episode(self):
+        import datetime as dt
+        import hashlib, json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            review = root / "approved.json"
+            rel = "social_videos/story-parts/new-ai-cat-20261204-s10-christmas-tree-lights/shot00.mp4"
+            clip = root / rel
+            clip.parent.mkdir(parents=True)
+            clip.write_bytes(b"one approved native holiday clip")
+            digest = hashlib.sha256(clip.read_bytes()).hexdigest()
+            d = {"date": "2026-12-04", "review": "realistic", "path": rel,
+                 "sha256": digest, "caption": "Holiday cat #AIGenerated"}
+            review.write_text(json.dumps(d))
+            with patch.object(pub, "ROOT", root), patch.object(pub, "SEASONAL_REVIEW", review):
+                day = dt.date(2026, 12, 4)
+                self.assertEqual(pub.approved_seasonal_candidate(day, {}), (clip, digest, d["caption"]))
+                self.assertIsNone(pub.approved_seasonal_candidate(day + dt.timedelta(days=1), {}))
+                self.assertIsNone(pub.approved_seasonal_candidate(day, {"other": {"source": rel, "status": "reserved"}}))
+                clip.write_bytes(b"changed")
+                self.assertIsNone(pub.approved_seasonal_candidate(day, {}))
+
+    def test_shorter_duration_is_scoped_to_reviewed_route(self):
+        from pathlib import Path
+        info = {"streams": [{"codec_type": "video", "codec_name": "h264", "avg_frame_rate": "25/1"}],
+                "format": {"duration": "3.08"}}
+        clip = Path("exact-reviewed.mp4")
+        with patch.object(pub, "ffprobe", return_value=info):
+            self.assertEqual(pub.ready_video(clip, minimum_seconds=3.0, require_silent=True), clip)
+            with self.assertRaises(RuntimeError):
+                pub.ready_video(clip)
+            info["streams"].append({"codec_type": "audio"})
+            with self.assertRaisesRegex(RuntimeError, "silent"):
+                pub.ready_video(clip, minimum_seconds=3.0, require_silent=True)
+
     def test_recovery_cannot_flood_15_short_posts(self):
         self.assertEqual(pub.MAX_PER_24H, 3)
         self.assertGreaterEqual(pub.MIN_PUBLISH_SECONDS, 8)
@@ -23,7 +59,7 @@ class BufferTiktokSafetyTests(unittest.TestCase):
                  "avg_frame_rate": "25/1"}],
                 "format": {"duration": "3.08"}}
         with patch.object(pub, "ffprobe", return_value=fake):
-            with self.assertRaisesRegex(RuntimeError, "short clips"):
+            with self.assertRaisesRegex(RuntimeError, "shorter than permitted"):
                 pub.ready_video(Path("social_videos/old-3-second.mp4"))
 
     def test_new_single_shot_slow_motion_is_labeled_and_8_seconds(self):
