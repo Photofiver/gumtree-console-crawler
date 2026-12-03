@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
-          python3 -m pip install 'transformers>=4.48,<5' pillow
+          python3 -m pip install 'transformers>=4.48,<5' pillow gradio_client
           # GitHub Ubuntu runners normally include FFmpeg; avoid a slow apt update
           # during every scheduled slot. Install only if either binary is missing.
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
@@ -70,9 +70,6 @@ jobs:
           else
             echo "attempted=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Install free AI video generator only when still needed
-        if: steps.publish_existing.outputs.attempted == 'false'
-        run: python3 -m pip install --upgrade gradio_client
       - name: Generate new photorealistic AI cat performing a human action (silent, no titles)
         if: steps.publish_existing.outputs.attempted == 'false'
         id: create
