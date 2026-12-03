@@ -1,0 +1,16 @@
+{
+  "concept": "calico cat inspects a colorful board game",
+  "caption": "The board game inspector takes her job very seriously. 🐾 Which tile should she move next? #AIGenerated #AICat #CatTok #BoardGames",
+  "generator": "Wan2.2-I2V-A14B / Lightning LoRA",
+  "unique_original_shots": 3,
+  "no_audio_verified": true,
+  "no_repeated_or_looped_footage": true,
+  "validation": {
+    "seconds": 9.1875,
+    "width": 468,
+    "height": 832,
+    "fps": 32,
+    "audio_streams": 0,
+    "sha256": "c8df03593eb1f909d222bf1aa67dbc5fa91738d9b66bfa6f2875d2b7b23fff68"
+  }
+}
