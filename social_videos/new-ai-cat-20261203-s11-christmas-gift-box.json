@@ -1,0 +1,30 @@
+{
+  "generated_with": [
+    "saved_original_zeroGPU_AI_video",
+    "FFmpeg_motion_interpolation"
+  ],
+  "unique_original_shots": 1,
+  "quota_rescue_slow_motion": true,
+  "source_original_video_seconds": 3.08,
+  "source_original_sha256": "38990a4b297c33d0fa7ab0636ed3436fa957adbf19cd1fb740d653c6cfd5bfc2",
+  "no_repeated_or_looped_footage": true,
+  "original_text_to_video": true,
+  "no_stock_footage": true,
+  "no_added_text_or_subtitles": true,
+  "no_audio_verified": true,
+  "concept": "sniffs the corner of one plain red gift box and then slowly blinks",
+  "cat_appearance": "ginger tabby with amber eyes",
+  "environment_style": "warm terracotta and earthy ceramics",
+  "caption": "The gift inspector has arrived. Would you trust those paws? How would your cat handle this job? #AICat #ChristmasCats #HolidayCats #AIGenerated",
+  "prompt": "Photorealistic phone footage of one naturally moving ginger tabby with amber eyes, in a quiet home with warm terracotta and earthy ceramics. The cat sniffs the corner of one plain red gift box and then slowly blinks. The only holiday decor is the prop explicitly named above. Secular winter holiday styling only: no religious symbols, figures, worship, religious scenes or observances. Normal four-legged feline anatomy and movement; no human gestures, clothing or upright posture. Quiet natural motion at normal speed, centered portrait framing, locked camera at cat height, no angle or lighting changes. The same prop is present from the first frame to the last in the same place, shape and color. Nothing appears, vanishes, duplicates, or moves without visible physical contact. No added props. COMPLETELY SILENT. NO text, logos, people, flicker, subtitles, or animation. NO cartoon or synthetic toy-like fur.",
+  "utc_day": "20261203",
+  "scheduled_slot": 11,
+  "validation": {
+    "seconds": 9.48,
+    "fps": 25.0,
+    "width": 720,
+    "height": 1280,
+    "audio_streams": 0,
+    "bytes": 1081689
+  }
+}
