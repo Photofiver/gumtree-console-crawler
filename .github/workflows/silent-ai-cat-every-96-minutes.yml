@@ -5,6 +5,8 @@ on:
     # Retry each window once at non-peak minutes; GitHub can drop hourly-start runs.
     # Generator still creates at most one fresh, unique 3-shot story per slot.
     - cron: '23,43 0,8,16 * * *'
+    # Evening backup: retry after the observed free GPU quota renewal.
+    - cron: '17,43 22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
