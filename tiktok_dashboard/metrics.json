@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-03T00:16:17.225569Z",
-  "followers": 10,
-  "followers_checked_at_utc": "2026-12-03T00:16:17.225569Z",
+  "generated_at_utc": "2026-12-03T16:49:36.089120Z",
+  "followers": 12,
+  "followers_checked_at_utc": "2026-12-03T16:49:36.089120Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -196,6 +196,10 @@
     {
       "utc": "2026-12-02T20:43:46.801331Z",
       "followers": 10
+    },
+    {
+      "utc": "2026-12-03T16:49:36.089120Z",
+      "followers": 12
     }
   ],
   "posted_confirmed": 39,
@@ -212,13 +216,13 @@
       "sent_at_utc": "2026-12-02T21:49:34.445Z",
       "concept": "new ai cat 20261202 s13 rolling pin",
       "engagement": {
-        "likes": 1,
+        "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 86,
+        "views": 205,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-03T00:16:17.225569Z"
+      "engagement_checked_at_utc": "2026-12-03T16:49:36.089120Z"
     },
     {
       "id": "6b0f294d306cdf2338e9aab1",
@@ -233,7 +237,7 @@
         "views": 188,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-03T00:16:17.225569Z"
+      "engagement_checked_at_utc": "2026-12-03T16:49:36.089120Z"
     },
     {
       "id": "6b0d35fb5f81e331a98ff7ed",
@@ -245,10 +249,10 @@
         "likes": 0,
         "comments": 0,
         "shares": 0,
-        "views": 202,
+        "views": 204,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-03T00:16:17.225569Z"
+      "engagement_checked_at_utc": "2026-12-03T16:49:36.089120Z"
     },
     {
       "id": "6b0bd6c76deb64435115bbfa",
@@ -260,10 +264,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 205,
+        "views": 208,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-03T00:16:17.225569Z"
+      "engagement_checked_at_utc": "2026-12-03T16:49:36.089120Z"
     },
     {
       "id": "6b0b084122774eb99f07dff3",
@@ -275,10 +279,10 @@
         "likes": 0,
         "comments": 0,
         "shares": 0,
-        "views": 221,
+        "views": 222,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-03T00:16:17.225569Z"
+      "engagement_checked_at_utc": "2026-12-03T16:49:36.089120Z"
     },
     {
       "id": "6b0a1b6223fb5b7700036fe7",
@@ -798,14 +802,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 4,
+    "likes": 5,
     "comments": 0,
     "shares": 0,
-    "views": 902,
+    "views": 1027,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-03T00:16:17.225569Z",
+    "last_checked_at_utc": "2026-12-03T16:49:36.089120Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
