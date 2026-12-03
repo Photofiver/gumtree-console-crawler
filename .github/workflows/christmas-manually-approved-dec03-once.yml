@@ -16,7 +16,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, re, time, urllib.request
+          import json, os, time, urllib.parse, urllib.request
           key = os.environ['BUFFER_API_KEY']
           query = 'query($input: PostInput!) { post(input: $input) { id status externalLink sentAt channel { name service } } }'
           body = json.dumps(dict(query=query, variables=dict(input=dict(id='6b11bf2ca00cc1d0fe0a48ca')))).encode()
@@ -29,7 +29,12 @@ jobs:
                   if channel.get('name','').lower().lstrip('@') != 'photofiver.photof' or channel.get('service','').lower() != 'tiktok':
                       raise RuntimeError('Wrong/missing post or channel')
                   url = p.get('externalLink') or ''
-                  if str(p.get('status','')).lower() == 'sent' and re.fullmatch(r'https://(?:www\\.)?tiktok\\.com/@photofiver\\.photof/video/[0-9]+(?:\\?[^ ]*)?',url):
+                  parsed = urllib.parse.urlsplit(url)
+                  segments = parsed.path.strip('/').split('/')
+                  matches = (parsed.scheme == 'https' and parsed.hostname in {'tiktok.com', 'www.tiktok.com'}
+                             and len(segments) == 3 and segments[:2] == ['@photofiver.photof', 'video']
+                             and segments[2].isdigit())
+                  if str(p.get('status','')).lower() == 'sent' and matches:
                       print('VERIFIED_TIKTOK_URL='+url.split('?')[0],flush=True); break
                   print('BUFFER_STATUS='+str(p.get('status','unknown')),flush=True)
               except Exception as e:
