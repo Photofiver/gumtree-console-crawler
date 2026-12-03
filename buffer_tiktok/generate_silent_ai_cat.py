@@ -39,7 +39,7 @@ MIN_STORY_SECONDS = 8.0
 HOLIDAY_START = dt.date(2026, 12, 3)
 HOLIDAY_END = dt.date(2026, 12, 25)
 HOLIDAY_SCENES = (
-    ("christmas-gift-box", "ginger tabby with amber eyes", "sniffs the corner of one plain red gift box and then slowly blinks", "The gift inspector has arrived. Would you trust those paws?"),
+    ("christmas-tree-gift", "ginger tabby with amber eyes", "walks two short steps, sniffs one red gift wrapped with a fixed green ribbon under the lit tree, then looks up", "The gift inspector has arrived. Would you trust those paws?"),
     ("christmas-tree-lights", "black shorthair with round green eyes", "sits at a distance from a tabletop tree and watches its warm lights", "A little holiday wonder in one very serious stare."),
     ("christmas-window-frost", "silver mackerel tabby with gray eyes", "watches snow outside through one frosted window and lifts an ear", "The snow forecast has been approved by the window supervisor."),
     ("christmas-plaid-blanket", "calico shorthair with copper eyes", "kneads one stationary plaid blanket and lowers its chin", "Holiday blanket testing is a full-time job."),
@@ -298,14 +298,15 @@ def video_prompt(action: str, look: str = CAT_LOOKS[0],
 def festive_video_prompt(action: str, look: str, environment: str) -> str:
     return (
         f"Photorealistic phone footage of one naturally moving {look}, in a quiet home "
-        f"with {environment}. The cat {action}. The only holiday decor is the prop "
-        "explicitly named above. Secular winter holiday styling only: no religious "
+        f"with {environment}. A few steady warm fairy lights and out-of-focus evergreen "
+        f"branches give the room a recognizable secular holiday look from the first frame. The cat {action}. "
+        "Keep the decorations fixed in the background. Secular winter holiday styling only: no religious "
         "symbols, figures, worship, religious scenes or observances. Normal four-legged "
         "feline anatomy and movement; no human gestures, clothing or upright posture. "
         "Quiet natural motion at normal speed, centered portrait framing, locked camera "
         "at cat height, no angle or lighting changes. The same prop is present from the "
         "first frame to the last in the same place, shape and color. Nothing appears, "
-        "vanishes, duplicates, or moves without visible physical contact. No added props. "
+        "vanishes, duplicates, or moves without visible physical contact. Fixed decorations and the named prop only. "
         "COMPLETELY SILENT. NO text, logos, people, flicker, subtitles, or animation. "
         "NO cartoon or synthetic toy-like fur."
     )
