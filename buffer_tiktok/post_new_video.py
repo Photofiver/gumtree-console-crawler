@@ -187,6 +187,12 @@ def passes_visual_quality(source):
         return False
 
 
+def current_seasonal_window(source: Path, today: dt.date):
+    parts = source.stem.split("-", 5)
+    is_seasonal = len(parts) == 6 and parts[5].startswith("christmas-")
+    return not is_seasonal or parts[3] == today.strftime("%Y%m%d")
+
+
 def main():
     key = os.getenv("BUFFER_API_KEY", "").strip()
     channel_id = os.getenv("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
@@ -212,6 +218,9 @@ def main():
     sources = sorted((ROOT / "social_videos").glob("new-ai-cat-*.mp4"))
     available = []
     for src in sources:
+        # Seasonal episodes are specific to their dates, not a holiday backlog.
+        if not current_seasonal_window(src, now.date()):
+            continue
         sidecar = src.with_suffix(".json")
         if not sidecar.exists():
             continue

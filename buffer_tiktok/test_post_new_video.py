@@ -4,6 +4,15 @@ from buffer_tiktok import post_new_video as pub
 
 class BufferTiktokSafetyTests(unittest.TestCase):
 
+    def test_seasonal_candidates_only_publish_on_their_own_date(self):
+        import datetime as dt
+        from pathlib import Path
+        clip = Path("new-ai-cat-20261225-s10-christmas-morning.mp4")
+        self.assertTrue(pub.current_seasonal_window(clip, dt.date(2026, 12, 25)))
+        self.assertFalse(pub.current_seasonal_window(clip, dt.date(2026, 12, 26)))
+        self.assertTrue(pub.current_seasonal_window(
+            Path("new-ai-cat-20261203-s10-doing-yoga.mp4"), dt.date(2026, 12, 26)))
+
     def test_recovery_cannot_flood_15_short_posts(self):
         self.assertEqual(pub.MAX_PER_24H, 3)
         self.assertGreaterEqual(pub.MIN_PUBLISH_SECONDS, 8)

@@ -34,6 +34,36 @@ RECOVERY_PRIORITY_BACKFILL_DAY = dt.date(2026, 11, 20)
 RECOVERY_PRIORITY_BACKFILL_SLOTS = (0, 5)
 MIN_STORY_SECONDS = 8.0
 
+# One secular festive episode each day, UTC = Belfast time in December.
+# Use one open slot today because the regular 16:00 yoga slot has an artifact.
+HOLIDAY_START = dt.date(2026, 12, 3)
+HOLIDAY_END = dt.date(2026, 12, 25)
+HOLIDAY_SCENES = (
+    ("christmas-gift-box", "ginger tabby with amber eyes", "sniffs the corner of one plain red gift box and then slowly blinks", "The gift inspector has arrived. Would you trust those paws?"),
+    ("christmas-tree-lights", "black shorthair with round green eyes", "sits at a distance from a tabletop tree and watches its warm lights", "A little holiday wonder in one very serious stare."),
+    ("christmas-window-frost", "silver mackerel tabby with gray eyes", "watches snow outside through one frosted window and lifts an ear", "The snow forecast has been approved by the window supervisor."),
+    ("christmas-plaid-blanket", "calico shorthair with copper eyes", "kneads one stationary plaid blanket and lowers its chin", "Holiday blanket testing is a full-time job."),
+    ("christmas-felt-snowman", "white shorthair with blue eyes", "tilts its head at one large felt snowman ornament resting upright", "A very quiet meeting between two winter experts."),
+    ("christmas-wreath", "brown tabby with hazel eyes", "looks up at a simple pine wreath secured to the wall", "The wreath is under professional feline review."),
+    ("christmas-gift-bag", "cream Devon Rex with yellow eyes", "sniffs the edge of a plain paper gift bag resting upright", "The gift bag has been inspected. No receipts needed."),
+    ("christmas-winter-cushion", "blue-gray shorthair with copper eyes", "rests one paw on a snowflake-pattern cushion and slowly blinks", "A soft landing for the busiest paws of the season."),
+    ("christmas-red-stockings", "tuxedo shorthair with yellow-green eyes", "looks up at one red stocking securely hung out of reach", "Apparently the stocking is already spoken for."),
+    ("christmas-snow-globe", "seal-point Siamese with blue eyes", "lowers its head to look at one fixed snow globe and watches quietly", "Snow report: one extremely dedicated observer."),
+    ("christmas-fir-branch", "cinnamon Abyssinian with gold eyes", "glances toward a single decorative fir branch set behind glass", "A tiny holiday critic with a very thoughtful expression."),
+    ("christmas-paper-snowflake", "orange-and-white shorthair with green eyes", "looks at a single white paper snowflake fixed to the window", "The snowflake is being watched very closely."),
+    ("christmas-green-present", "dark tortoiseshell with amber eyes", "rests its chin against one flat green gift box", "Someone found the perfect spot for a holiday nap."),
+    ("christmas-warm-lantern", "long-haired black cat with yellow eyes", "slowly blinks beside a closed lantern with a steady electric light", "The softest glow and the sleepiest holiday inspector."),
+    ("christmas-festive-doormat", "buff tabby with copper eyes", "steps onto one red woven doormat and turns to look back", "Home for the holidays, finally."),
+    ("christmas-gingerbread-shape", "lilac Burmese with golden eyes", "tilts its head at a large wooden gingerbread-shaped decoration", "That is not a cookie. Try telling the holiday inspector."),
+    ("christmas-gold-bauble", "gray-and-white longhair with green eyes", "watches one large matte gold ornament secured to a stand", "The ornament has passed the stare test."),
+    ("christmas-cosy-mitten", "chocolate-brown Burmese with yellow eyes", "puts its nose near a single knitted mitten on the bench", "Winter mittens are now officially cat-approved."),
+    ("christmas-wrapping-paper", "lynx-point shorthair with pale blue eyes", "gently rests one paw on a single unrolled sheet of plain gift paper", "Wrapping might take a little longer this year."),
+    ("christmas-snowy-window-seat", "red long-haired cat with amber eyes", "settles onto a windowsill and tracks one natural drift of snow outside", "The best seat in the house is taken."),
+    ("christmas-velvet-cushion", "black-and-white longhair with green eyes", "stretches its forelegs on one burgundy velvet cushion", "Festive stretch, followed by a well-earned nap."),
+    ("christmas-under-the-tree", "pale silver tabby with blue-green eyes", "lies just beside a small decorated tree and looks up at its steady lights", "The best part of the evening is the quiet moment."),
+    ("christmas-christmas-morning", "golden shaded shorthair with deep green eyes", "looks up around one plain red gift box and gently flicks its tail", "Happy holidays from the smallest member of the gift team."),
+)
+
 # All actions are lighthearted, safe and friendly; none involve a person,
 # impersonation, frightening animals, dangerous stunts or politics.
 # Slugs, shot directions and captions stay matched in the video metadata.
@@ -197,7 +227,23 @@ def slot_number(date_stamp: str, slot: int) -> int:
         raise ValueError("Invalid daily slot")
     return daynum * 15 + slot
 
+def holiday_slot(day: dt.date):
+    if HOLIDAY_START <= day <= HOLIDAY_END:
+        return 11 if day == HOLIDAY_START else 10
+    return None
+
+
+def holiday_scene(date_stamp: str, slot: int):
+    day = dt.datetime.strptime(date_stamp, "%Y%m%d").date()
+    if holiday_slot(day) != slot:
+        return None
+    return HOLIDAY_SCENES[(day - HOLIDAY_START).days]
+
+
 def choose_look(date_stamp: str, slot: int):
+    festive = holiday_scene(date_stamp, slot)
+    if festive:
+        return festive[1]
     serial = slot_number(date_stamp, slot)
     return CAT_LOOKS[serial % len(CAT_LOOKS)]
 
@@ -217,6 +263,10 @@ def utc_slot(now: Optional[dt.datetime] = None):
     return now.strftime("%Y%m%d"), index
 
 def choose_scene(date_stamp: str, slot: int):
+    festive = holiday_scene(date_stamp, slot)
+    if festive:
+        slug, look, action, hook = festive
+        return slug, action, hook, "#AICat #ChristmasCats #HolidayCats"
     return SCENES[slot_number(date_stamp, slot) % len(SCENES)]
 
 def output_paths(date_stamp: str, slot: int, slug: str):
@@ -244,6 +294,22 @@ def video_prompt(action: str, look: str = CAT_LOOKS[0],
         "NO cartoon, NO anime, NO 3D stylization, NO slides, NO still images. "
         "Real lifelike physical cat motion only."
     )
+
+def festive_video_prompt(action: str, look: str, environment: str) -> str:
+    return (
+        f"Photorealistic phone footage of one naturally moving {look}, in a quiet home "
+        f"with {environment}. The cat {action}. The only holiday decor is the prop "
+        "explicitly named above. Secular winter holiday styling only: no religious "
+        "symbols, figures, worship, religious scenes or observances. Normal four-legged "
+        "feline anatomy and movement; no human gestures, clothing or upright posture. "
+        "Quiet natural motion at normal speed, centered portrait framing, locked camera "
+        "at cat height, no angle or lighting changes. The same prop is present from the "
+        "first frame to the last in the same place, shape and color. Nothing appears, "
+        "vanishes, duplicates, or moves without visible physical contact. No added props. "
+        "COMPLETELY SILENT. NO text, logos, people, flicker, subtitles, or animation. "
+        "NO cartoon or synthetic toy-like fur."
+    )
+
 
 def run(cmd, timeout=120):
     return subprocess.run(cmd, check=True, stdout=subprocess.PIPE,
@@ -354,6 +420,11 @@ def next_due_slot(now: Optional[dt.datetime] = None):
             r"new-ai-cat-(\d{8})-s(\d{2})-.+\.mp4", clip.name)
         if match:
             existing.add((match.group(1), int(match.group(2))))
+    festive_slot = holiday_slot(today)
+    if (festive_slot is not None and festive_slot <= latest_due
+            and (date_stamp, festive_slot) not in existing):
+        # Give today's single festive episode priority once its slot is due.
+        return date_stamp, festive_slot
     # Finish an already-started ORIGINAL multi-shot film before consuming
     # today's free GPU quota on an unrelated new one.
     # Only persisted recovery shots qualify; historic 3-second posts do not.
@@ -370,6 +441,7 @@ def next_due_slot(now: Optional[dt.datetime] = None):
                 continue
             if (RECOVERY_START_DAY <= episode_day <= today and
                 slot in RECOVERY_SLOTS and
+                not item.name.split("-s", 1)[-1].split("-", 1)[-1].startswith("christmas-") and
                 (stamp, slot) not in existing and
                 any(item.glob("shot??.mp4"))):
                 print("RESUME_UNFINISHED_ORIGINAL_STORY", stamp, slot, flush=True)
@@ -493,7 +565,9 @@ def generate():
     if output.exists():
         print("EXISTING_AI_SLOT_VIDEO_NO_REGENERATION", output, flush=True)
         return
-    prompt = video_prompt(action, look, environment)
+    festive = holiday_scene(date_stamp, slot)
+    prompt = (festive_video_prompt(action, look, environment) if festive
+              else video_prompt(action, look, environment))
     seed = int.from_bytes(hashlib.sha256(
         (date_stamp + str(slot)).encode()).digest()[:4], "big")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -510,6 +584,12 @@ def generate():
         "Shot THREE of three: the same kind of cat completes its task and gives an "
         "expressive pleased reaction, camera at a wider angle.",
     )
+    if festive:
+        moments = (
+            "One continuous shot. Begin with the exact same prop in its fixed position and show the cat approaching slowly.",
+            "One continuous shot with the same framing and props. Show the cat's natural interaction without any new objects.",
+            "One continuous shot with the same framing and props. Let the cat settle naturally and end on its quiet reaction.",
+        )
     part_dir = DEST / "story-parts" / output.stem
     part_dir.mkdir(parents=True, exist_ok=True)
     try:

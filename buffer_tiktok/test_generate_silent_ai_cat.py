@@ -7,6 +7,43 @@ from unittest.mock import patch
 from buffer_tiktok import generate_silent_ai_cat as gen
 
 class SilentCatScheduleAndMediaTests(unittest.TestCase):
+    def test_festive_day_range_and_unique_secular_plan(self):
+        self.assertIsNone(gen.holiday_slot(dt.date(2026, 12, 2)))
+        self.assertIsNone(gen.holiday_slot(dt.date(2026, 12, 26)))
+        self.assertEqual(gen.holiday_slot(dt.date(2026, 12, 3)), 11)
+        self.assertEqual(gen.holiday_slot(dt.date(2026, 12, 25)), 10)
+        slugs, looks = set(), set()
+        for offset in range(23):
+            day = dt.date(2026, 12, 3) + dt.timedelta(days=offset)
+            slot = gen.holiday_slot(day)
+            stamp = day.strftime("%Y%m%d")
+            slug, action, _, tags = gen.choose_scene(stamp, slot)
+            self.assertTrue(slug.startswith("christmas-"))
+            self.assertIn("#AICat", tags)
+            look = gen.choose_look(stamp, slot)
+            slugs.add(slug)
+            looks.add(look)
+            self.assertFalse(gen.choose_scene(stamp, 0)[0].startswith("christmas-"))
+            prompt = gen.festive_video_prompt(action, look, "natural linen")
+            self.assertIn("no religious", prompt)
+            self.assertIn("Nothing appears", prompt)
+            self.assertIn("COMPLETELY SILENT", prompt)
+        self.assertEqual(len(slugs), 23)
+        self.assertEqual(len(looks), 23)
+        self.assertFalse(gen.choose_scene("20261226", 10)[0].startswith("christmas-"))
+
+    def test_festive_slot_respects_earlier_generated_yoga_and_no_duplicates(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(gen, "DEST", Path(td)):
+            (Path(td) / "new-ai-cat-20261203-s10-doing-yoga.mp4").touch()
+            now = dt.datetime(2026, 12, 3, 18, 0, tzinfo=dt.timezone.utc)
+            self.assertEqual(gen.next_due_slot(now), ("20261203", 11))
+            (Path(td) / "new-ai-cat-20261203-s11-christmas-gift-box.mp4").touch()
+            self.assertNotEqual(gen.next_due_slot(now), ("20261203", 11))
+            early = dt.datetime(2026, 12, 4, 15, 59, tzinfo=dt.timezone.utc)
+            self.assertNotEqual(gen.next_due_slot(early), ("20261204", 10))
+            tomorrow = early.replace(hour=16, minute=0)
+            self.assertEqual(gen.next_due_slot(tomorrow), ("20261204", 10))
+
     def test_15_uniform_slots(self):
         self.assertEqual(gen.SLOT_MINUTES, 96)
         vals=[i*96 for i in range(15)]
