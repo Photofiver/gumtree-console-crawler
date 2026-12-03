@@ -37,7 +37,11 @@ class SilentCatScheduleAndMediaTests(unittest.TestCase):
             (Path(td) / "new-ai-cat-20261203-s10-doing-yoga.mp4").touch()
             now = dt.datetime(2026, 12, 3, 18, 0, tzinfo=dt.timezone.utc)
             self.assertEqual(gen.next_due_slot(now), ("20261203", 11))
-            (Path(td) / "new-ai-cat-20261203-s11-christmas-gift-box.mp4").touch()
+            festive = Path(td) / "new-ai-cat-20261203-s11-christmas-gift-box.mp4"
+            festive.touch()
+            festive.with_suffix(".json").write_text('{"unique_original_shots": 1}')
+            self.assertEqual(gen.next_due_slot(now), ("20261203", 11))
+            festive.with_suffix(".json").write_text('{"unique_original_shots": 3}')
             self.assertNotEqual(gen.next_due_slot(now), ("20261203", 11))
             early = dt.datetime(2026, 12, 4, 15, 59, tzinfo=dt.timezone.utc)
             self.assertNotEqual(gen.next_due_slot(early), ("20261204", 10))

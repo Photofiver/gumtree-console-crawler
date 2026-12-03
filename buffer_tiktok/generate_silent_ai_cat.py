@@ -402,6 +402,16 @@ def validate_video(path: Path):
             "width": width, "height": height, "audio_streams": 0,
             "bytes": path.stat().st_size}
 
+def is_completed_candidate(path: Path) -> bool:
+    if "-christmas-" not in path.stem:
+        return True
+    try:
+        m = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        return int(m.get("unique_original_shots", 0)) >= 3
+    except (ValueError, TypeError, OSError):
+        return False
+
+
 def next_due_slot(now: Optional[dt.datetime] = None):
     """Return oldest unfinished, already-due slot, including previous UTC days.
 
@@ -418,7 +428,7 @@ def next_due_slot(now: Optional[dt.datetime] = None):
     for clip in DEST.glob("new-ai-cat-*-s??-*.mp4"):
         match = re.fullmatch(
             r"new-ai-cat-(\d{8})-s(\d{2})-.+\.mp4", clip.name)
-        if match:
+        if match and is_completed_candidate(clip):
             existing.add((match.group(1), int(match.group(2))))
     festive_slot = holiday_slot(today)
     if (festive_slot is not None and festive_slot <= latest_due
@@ -555,17 +565,23 @@ def generate():
         return
     date_stamp, slot = due
     # Never post a second film for an already generated slot.
-    if any(DEST.glob(f"new-ai-cat-{date_stamp}-s{slot:02d}-*.mp4")):
+    if any(is_completed_candidate(p) for p in
+           DEST.glob(f"new-ai-cat-{date_stamp}-s{slot:02d}-*.mp4")):
         print("EXISTING_AI_SLOT_VIDEO_NO_REGENERATION", date_stamp, slot, flush=True)
         return
     slug, action, hook, tags = choose_scene(date_stamp, slot)
     look = choose_look(date_stamp, slot)
     environment = choose_environment(date_stamp, slot)
+    festive = holiday_scene(date_stamp, slot)
     output, sidecar = output_paths(date_stamp, slot, slug)
+    story_stem = output.stem
+    if festive and output.exists() and not is_completed_candidate(output):
+        # Keep the earlier draft intact and reuse its independently generated shots.
+        output = output.with_name(output.stem + "-complete.mp4")
+        sidecar = output.with_suffix(".json")
     if output.exists():
         print("EXISTING_AI_SLOT_VIDEO_NO_REGENERATION", output, flush=True)
         return
-    festive = holiday_scene(date_stamp, slot)
     prompt = (festive_video_prompt(action, look, environment) if festive
               else video_prompt(action, look, environment))
     seed = int.from_bytes(hashlib.sha256(
@@ -590,7 +606,7 @@ def generate():
             "One continuous shot with the same framing and props. Show the cat's natural interaction without any new objects.",
             "One continuous shot with the same framing and props. Let the cat settle naturally and end on its quiet reaction.",
         )
-    part_dir = DEST / "story-parts" / output.stem
+    part_dir = DEST / "story-parts" / story_stem
     part_dir.mkdir(parents=True, exist_ok=True)
     try:
         clips = []
@@ -685,7 +701,7 @@ def generate():
         # When all shared free GPU providers hit quota, publish a NEW original
         # shot as a truthful slow-motion edit rather than pretending it has
         # three shots, looping footage, or leaving TikTok empty again.
-        if "quota" in str(exc).lower():
+        if not festive and "quota" in str(exc).lower():
             staged = part_dir / "shot00.mp4"
             try:
                 if recover_one_fresh_shot_from_quota(

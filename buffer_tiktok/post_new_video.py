@@ -228,7 +228,8 @@ def main():
             meta = json.loads(sidecar.read_text(encoding="utf-8"))
             seconds = float(meta.get("validation", {}).get("seconds", 0))
             unique_shots = int(meta.get("unique_original_shots", 0))
-            if not is_eligible_original_story(meta):
+            if ("-christmas-" in src.stem and int(meta.get("unique_original_shots", 0)) < 3
+                    or not is_eligible_original_story(meta)):
                 print("RECOVERY_SKIP_UNSAFE_OR_SHORT_VIDEO", src.name, seconds, unique_shots)
                 continue
         except (ValueError, TypeError, OSError):
