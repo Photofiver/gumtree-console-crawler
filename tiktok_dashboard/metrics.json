@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T13:33:40.140375Z",
+  "generated_at_utc": "2026-12-04T21:35:52.769783Z",
   "followers": 12,
-  "followers_checked_at_utc": "2026-12-04T13:33:40.140375Z",
+  "followers_checked_at_utc": "2026-12-04T21:35:52.769783Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -208,10 +208,14 @@
     {
       "utc": "2026-12-04T11:06:29.872294Z",
       "followers": 12
+    },
+    {
+      "utc": "2026-12-04T21:35:52.769783Z",
+      "followers": 12
     }
   ],
   "posted_confirmed": 40,
-  "posted_24h": 1,
+  "posted_24h": 0,
   "pending": 0,
   "failed": 0,
   "posting_status_checked_at_utc": "2026-12-04T01:09:58.876965Z",
@@ -227,10 +231,10 @@
         "likes": 0,
         "comments": 0,
         "shares": 2,
-        "views": 8,
+        "views": 13,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-04T13:33:40.140375Z"
+      "engagement_checked_at_utc": "2026-12-04T21:35:52.769783Z"
     },
     {
       "id": "6b109207db5c55cc6afd209c",
@@ -242,10 +246,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 211,
+        "views": 212,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-04T13:33:40.140375Z"
+      "engagement_checked_at_utc": "2026-12-04T21:35:52.769783Z"
     },
     {
       "id": "6b0f294d306cdf2338e9aab1",
@@ -260,7 +264,7 @@
         "views": 190,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-04T13:33:40.140375Z"
+      "engagement_checked_at_utc": "2026-12-04T21:35:52.769783Z"
     },
     {
       "id": "6b0d35fb5f81e331a98ff7ed",
@@ -269,13 +273,13 @@
       "sent_at_utc": "2026-11-30T08:40:02.303Z",
       "concept": "new ai cat 20261130 s00 practicing tai chi",
       "engagement": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
         "shares": 0,
-        "views": 204,
+        "views": 216,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-04T13:33:40.140375Z"
+      "engagement_checked_at_utc": "2026-12-04T21:35:52.769783Z"
     },
     {
       "id": "6b0bd6c76deb64435115bbfa",
@@ -290,7 +294,7 @@
         "views": 208,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-04T13:33:40.140375Z"
+      "engagement_checked_at_utc": "2026-12-04T21:35:52.769783Z"
     },
     {
       "id": "6b0b084122774eb99f07dff3",
@@ -825,14 +829,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 5,
+    "likes": 6,
     "comments": 0,
     "shares": 2,
-    "views": 821,
+    "views": 839,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-04T13:33:40.140375Z",
+    "last_checked_at_utc": "2026-12-04T21:35:52.769783Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
