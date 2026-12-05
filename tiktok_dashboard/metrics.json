@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-05T08:28:56.170607Z",
+  "generated_at_utc": "2026-12-05T11:44:18.430360Z",
   "followers": 12,
-  "followers_checked_at_utc": "2026-12-05T08:28:56.170607Z",
+  "followers_checked_at_utc": "2026-12-05T11:44:18.430360Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -216,15 +216,34 @@
     {
       "utc": "2026-12-05T03:41:59.403613Z",
       "followers": 12
+    },
+    {
+      "utc": "2026-12-05T11:44:18.430360Z",
+      "followers": 12
     }
   ],
-  "posted_confirmed": 40,
-  "posted_24h": 0,
-  "pending": 1,
+  "posted_confirmed": 41,
+  "posted_24h": 1,
+  "pending": 0,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-12-05T08:28:56.170607Z",
+  "posting_status_checked_at_utc": "2026-12-05T11:44:18.430360Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
+    {
+      "id": "6b13cb30eaa13026b6535226",
+      "status": "sent",
+      "url": "https://tiktok.com/@photofiver.photof/video/7715734040573136161",
+      "sent_at_utc": "2026-12-05T08:29:14.915Z",
+      "concept": "shot90",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "views": 178,
+        "saves": null
+      },
+      "engagement_checked_at_utc": "2026-12-05T11:44:18.430360Z"
+    },
     {
       "id": "6b11bf2ca00cc1d0fe0a48ca",
       "status": "sent",
@@ -238,7 +257,7 @@
         "views": 13,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-05T08:28:56.170607Z"
+      "engagement_checked_at_utc": "2026-12-05T11:44:18.430360Z"
     },
     {
       "id": "6b109207db5c55cc6afd209c",
@@ -253,7 +272,7 @@
         "views": 214,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-05T08:28:56.170607Z"
+      "engagement_checked_at_utc": "2026-12-05T11:44:18.430360Z"
     },
     {
       "id": "6b0f294d306cdf2338e9aab1",
@@ -268,7 +287,7 @@
         "views": 190,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-05T08:28:56.170607Z"
+      "engagement_checked_at_utc": "2026-12-05T11:44:18.430360Z"
     },
     {
       "id": "6b0d35fb5f81e331a98ff7ed",
@@ -283,7 +302,7 @@
         "views": 216,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-05T08:28:56.170607Z"
+      "engagement_checked_at_utc": "2026-12-05T11:44:18.430360Z"
     },
     {
       "id": "6b0bd6c76deb64435115bbfa",
@@ -824,15 +843,6 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
-    },
-    {
-      "id": "6b13cb30eaa13026b6535226",
-      "status": "sending",
-      "url": null,
-      "sent_at_utc": null,
-      "concept": "shot90",
-      "engagement": null,
-      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -842,14 +852,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 6,
+    "likes": 4,
     "comments": 0,
     "shares": 2,
-    "views": 841,
+    "views": 811,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-05T08:28:56.170607Z",
+    "last_checked_at_utc": "2026-12-05T11:44:18.430360Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
