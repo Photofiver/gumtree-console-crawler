@@ -291,7 +291,8 @@
       "source": "social_videos/story-parts/new-ai-cat-20261206-s10-christmas-plaid-blanket/shot90.mp4",
       "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/buffer-ready/shot90.mp4",
       "attempted_at": "2026-12-06T11:20:17.605154+00:00",
-      "status": "attempt_reserved_before_network_call"
+      "status": "submitted_to_buffer",
+      "buffer_post_id": "6b1544f81c202fc1dc7e2107"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
