@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "review": "realistic",
-  "path": "social_videos/story-parts/new-ai-cat-20261205-s10-christmas-window-frost/shot90.mp4",
-  "sha256": "c8a27e847c734824c2546747b78c30810e139e2a88c7a25c61acf3c15fbd96df",
-  "caption": "The window supervisor has approved the snow forecast. #AIGenerated #AICat #ChristmasCats",
-  "generator": "FreeGenVideo (free text-to-video)"
+  "path": "social_videos/story-parts/new-ai-cat-20261206-s10-christmas-plaid-blanket/shot90.mp4",
+  "sha256": "d2eb6e1a6359d1918cc561697463a6f101f4b92710ec236dab5a9b5479c2e48f",
+  "caption": "Holiday blanket testing is a full-time job. #AIGenerated #AICat #ChristmasCats",
+  "generator": "FreeGenVideo (guest text-to-video; model not identified for this render)"
 }
