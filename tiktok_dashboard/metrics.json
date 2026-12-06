@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-06T17:46:17.034266Z",
+  "generated_at_utc": "2026-12-06T23:39:31.962957Z",
   "followers": 12,
-  "followers_checked_at_utc": "2026-12-06T17:46:17.034266Z",
+  "followers_checked_at_utc": "2026-12-06T23:39:31.962957Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -252,13 +252,13 @@
       "sent_at_utc": "2026-12-06T11:22:07.435Z",
       "concept": "shot90",
       "engagement": {
-        "likes": 3,
+        "likes": 4,
         "comments": 0,
         "shares": 0,
-        "views": 205,
+        "views": 207,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-06T17:46:17.034266Z"
+      "engagement_checked_at_utc": "2026-12-06T23:39:31.962957Z"
     },
     {
       "id": "6b13cb30eaa13026b6535226",
@@ -273,7 +273,7 @@
         "views": 231,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-06T17:46:17.034266Z"
+      "engagement_checked_at_utc": "2026-12-06T23:39:31.962957Z"
     },
     {
       "id": "6b11bf2ca00cc1d0fe0a48ca",
@@ -288,7 +288,7 @@
         "views": 14,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-06T17:46:17.034266Z"
+      "engagement_checked_at_utc": "2026-12-06T23:39:31.962957Z"
     },
     {
       "id": "6b109207db5c55cc6afd209c",
@@ -303,7 +303,7 @@
         "views": 215,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-06T17:46:17.034266Z"
+      "engagement_checked_at_utc": "2026-12-06T23:39:31.962957Z"
     },
     {
       "id": "6b0f294d306cdf2338e9aab1",
@@ -318,7 +318,7 @@
         "views": 190,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-06T17:46:17.034266Z"
+      "engagement_checked_at_utc": "2026-12-06T23:39:31.962957Z"
     },
     {
       "id": "6b0d35fb5f81e331a98ff7ed",
@@ -883,14 +883,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 6,
+    "likes": 7,
     "comments": 0,
     "shares": 2,
-    "views": 855,
+    "views": 857,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-06T17:46:17.034266Z",
+    "last_checked_at_utc": "2026-12-06T23:39:31.962957Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
