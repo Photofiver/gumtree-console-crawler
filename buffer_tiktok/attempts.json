@@ -293,8 +293,14 @@
       "attempted_at": "2026-12-06T11:20:17.605154+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b1544f81c202fc1dc7e2107"
+    },
+    "7dd881a62a98867e4a6c3c43e892a633820c0d0ca4715a2e5a80bfe3152497c3": {
+      "source": "social_videos/story-parts/new-ai-cat-20261207-s10-christmas-felt-snowman/shot90.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/buffer-ready/shot90.mp4",
+      "attempted_at": "2026-12-07T17:42:20.103825+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
-  "buffer_channel_last_verified_utc": "2026-12-06T11:20:17.605154+00:00"
+  "buffer_channel_last_verified_utc": "2026-12-07T17:42:20.103825+00:00"
 }
