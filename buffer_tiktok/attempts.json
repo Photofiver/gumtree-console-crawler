@@ -311,7 +311,8 @@
       "source": "social_videos/story-parts/new-ai-cat-20261209-s10-christmas-gift-bag/shot90.mp4",
       "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/buffer-ready/shot90.mp4",
       "attempted_at": "2026-12-09T17:54:20.540162+00:00",
-      "status": "attempt_reserved_before_network_call"
+      "status": "submitted_to_buffer",
+      "buffer_post_id": "6b1995d2af1bf3a80fb2fb0a"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
