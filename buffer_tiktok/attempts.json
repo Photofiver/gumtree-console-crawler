@@ -313,8 +313,14 @@
       "attempted_at": "2026-12-09T17:54:20.540162+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b1995d2af1bf3a80fb2fb0a"
+    },
+    "4ddff0908c4eadd158cbe6f52147315e51811cf33d3b3f74d4434beb3b2b6f35": {
+      "source": "social_videos/story-parts/new-ai-cat-20261212-s10-christmas-gold-ornament/shot90.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261212-s10-christmas-gold-ornament/shot90.mp4",
+      "attempted_at": "2026-12-12T08:06:32.646972+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
-  "buffer_channel_last_verified_utc": "2026-12-09T17:54:20.540162+00:00"
+  "buffer_channel_last_verified_utc": "2026-12-12T08:06:32.646972+00:00"
 }
