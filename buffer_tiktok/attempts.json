@@ -318,7 +318,8 @@
       "source": "social_videos/story-parts/new-ai-cat-20261212-s10-christmas-gold-ornament/shot90.mp4",
       "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261212-s10-christmas-gold-ornament/shot90.mp4",
       "attempted_at": "2026-12-12T08:06:32.646972+00:00",
-      "status": "attempt_reserved_before_network_call"
+      "status": "submitted_to_buffer",
+      "buffer_post_id": "6b1d008abc9ba00e32543141"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
