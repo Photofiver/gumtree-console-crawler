@@ -112,7 +112,7 @@ jobs:
             python3 phone_google_ask/review.py prepare
             exit 0
           fi
-          QUESTION_B64="$(jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" | head -c 2000 | base64 -w0)"
+          QUESTION_B64="$(jq -j '.issue.body // ""' "$GITHUB_EVENT_PATH" | head -c 2000 | base64 -w0)"
           test -n "$QUESTION_B64"
           echo "QUESTION_B64=$QUESTION_B64" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
@@ -219,6 +219,6 @@ jobs:
                 '\n\nPAGE: '+(p.url||result.loadUrl)+
                 '\n\nTEXT:\n'+(p.text||'NO TEXT')+
                 '\n\nSOURCE LINKS: '+JSON.stringify(p.sourceLinks||[])+
-                '\n\nAI RESPONSE READY: '+Boolean(result.aiResponseReady);
+                '\n\nAI RESPONSE READY: '+(result.aiResponseReady === true ? 'True' : 'False');
             }
             await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:context.issue.number,body:body.slice(0,58000)});
