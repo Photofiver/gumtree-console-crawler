@@ -13,16 +13,14 @@ permissions:
   issues: write
   actions: write
 
-# Only one persistent emulator; keep one replacement queued, rather than
-# starting a new Android instance for every question.
-concurrency:
-  group: ${{ github.event_name == 'issues' && startsWith(github.event.issue.title, '[google-warm-test]') && 'google-ai-warm-oneoff-test' || 'google-ai-warm-persistent' }}
-  # An explicit [google-warm-start] replaces the outdated running worker.
-  cancel-in-progress: ${{ github.event_name == 'issues' && startsWith(github.event.issue.title, '[google-warm-start]') }}
-
 jobs:
   warm-session:
     if: ${{ github.event_name != 'issues' || ((startsWith(github.event.issue.title, '[google-warm-test]') || startsWith(github.event.issue.title, '[google-warm-start]')) && github.event.issue.user.login == github.repository_owner) }}
+    # Skipped issue jobs must never replace the pending renewal.
+    concurrency:
+      group: ${{ github.event_name == 'issues' && startsWith(github.event.issue.title, '[google-warm-test]') && 'google-ai-warm-oneoff-test' || 'google-ai-warm-persistent' }}
+      # An explicit [google-warm-start] replaces the outdated running worker.
+      cancel-in-progress: ${{ github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[google-warm-start]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     steps:
