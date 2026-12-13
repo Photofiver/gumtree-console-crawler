@@ -31,13 +31,19 @@ INSTRUMENT = [
 ]
 
 
-def api(method, path, payload=None):
+_queue_etag = None
+_queue_delay = 1.0
+
+
+def api(method, path, payload=None, *, conditional=False):
+    global _queue_etag, _queue_delay
     body = json.dumps(payload).encode() if payload is not None else None
     req = Request(
         ROOT + path,
         data=body,
         method=method,
         headers={
+            **({"If-None-Match": _queue_etag} if conditional and _queue_etag else {}),
             "Authorization": "Bearer " + TOKEN,
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
@@ -45,9 +51,20 @@ def api(method, path, payload=None):
             **({"Content-Type": "application/json"} if body is not None else {}),
         },
     )
-    with urlopen(req, timeout=20) as resp:
-        data = resp.read()
-    return json.loads(data) if data else None
+    try:
+        with urlopen(req, timeout=20) as resp:
+            data = resp.read()
+            result = json.loads(data) if data else None
+            if conditional:
+                _queue_etag = resp.headers.get("ETag")
+                remaining = int(resp.headers.get("X-RateLimit-Remaining", "0"))
+                _queue_delay = 1.0 if _queue_etag and remaining > 200 else 6.0
+            return result
+    except HTTPError as exc:
+        if conditional and exc.code == 304:
+            exc.close()
+            return []
+        raise
 
 
 def is_ours(issue, test_mode):
@@ -381,6 +398,7 @@ def handle(issue):
 
 
 def main():
+    global _queue_etag
     parser = argparse.ArgumentParser()
     parser.add_argument("--runtime-minutes", type=int, default=315)
     parser.add_argument("--test-issue", type=int, default=0)
@@ -391,8 +409,10 @@ def main():
     started = datetime.now(timezone.utc)
     seen = set()
     last_ping = 0
+    active_until = time.monotonic() + 120
     print("Google AI warm Android session started, max duration", args.runtime_minutes, "minutes", flush=True)
     while time.monotonic() < deadline:
+        delay = 6.0
         try:
             if args.test_issue:
                 issue = api("GET", "/issues/" + str(args.test_issue))
@@ -404,7 +424,8 @@ def main():
             # GitHub is a transport and continuity controller only.
             # Research and revisions belong to ChatGPT; only Google AI reviews
             # a ChatGPT-authored [consult] packet in this worker.
-            issues = api("GET", "/issues?state=open&sort=created&direction=desc&per_page=50")
+            issues = api("GET", "/issues?state=open&sort=created&direction=desc&per_page=50",
+                         conditional=True)
             cutoff = started - timedelta(minutes=15)
             for issue in reversed(issues):
                 if (not is_ours(issue, False) or "pull_request" in issue or
@@ -416,23 +437,28 @@ def main():
                 created = datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00"))
                 if created < cutoff:
                     continue
-                # Check comments before the expensive browser call.
-                if is_answered(issue):
-                    seen.add(number)
-                    continue
+                # handle() authenticates comments before and after each request.
                 if time.monotonic() + 150 >= deadline:
                     break
+                print("Checking issue #", number, "using warm emulator", flush=True)
+                if handle(issue):
+                    active_until = time.monotonic() + 180
                 seen.add(number)
-                print("Serving issue #", number, "using warm emulator", flush=True)
-                handle(issue)
+            if time.monotonic() < active_until:
+                delay = _queue_delay
             if time.monotonic() - last_ping >= 300:
                 print("Warm browser watchdog heartbeat", datetime.now(timezone.utc).isoformat(), flush=True)
                 last_ping = time.monotonic()
         except (HTTPError, OSError, subprocess.SubprocessError, ValueError) as exc:
+            _queue_etag = None  # Re-read the queue after transient errors.
+            if isinstance(exc, HTTPError) and exc.code in (403, 429):
+                delay = 60.0
+                retry = (exc.headers or {}).get("Retry-After", "")
+                if retry.isdigit():
+                    delay = max(delay, int(retry))
             print("Warm browser watchdog check error:", repr(exc)[:550], flush=True)
-        # Poll often enough for quick questions without exceeding the usual
-        # per-repository GITHUB_TOKEN API hourly budget (~600 polls/hour).
-        time.sleep(6)
+        # Authenticated conditional requests save quota on unchanged queues.
+        time.sleep(delay)
     print("Warm session finished normally; next scheduled run starts a fresh emulator.", flush=True)
 
 
