@@ -52,7 +52,8 @@ jobs:
               core.setOutput('served', 'false');
               return;
             }
-            const until = Date.now() + (context.payload.issue.title.startsWith('[consult]') ? 720000 : 180000);
+            const fast = context.payload.issue.title.startsWith('[google-ask] [fast] ');
+            const until = Date.now() + (fast ? 15000 : context.payload.issue.title.startsWith('[consult]') ? 720000 : 180000);
             while (Date.now() < until) {
               const {data: comments} = await github.rest.issues.listComments({
                 owner, repo, issue_number: context.issue.number, per_page: 100
@@ -62,7 +63,7 @@ jobs:
                 core.info('Authenticated Google AI review received; skipped cold Android startup.');
                 return;
               }
-              await new Promise(resolve => setTimeout(resolve, 6500));
+              await new Promise(resolve => setTimeout(resolve, fast ? 1500 : 6500));
             }
             core.setOutput('served', 'false');
       - name: Regression checks for consultation and idea exploration
