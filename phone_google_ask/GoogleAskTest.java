@@ -66,7 +66,26 @@ public class GoogleAskTest {
             });
             report.put("pageFinished", pageLoaded.await(24, TimeUnit.SECONDS));
             report.put("loadUrl", loaded.get());
-            Thread.sleep(18000);
+            // Preserve the old load budget, but release as soon as this query has
+            // a completed answer. Never accept the activity's previous page.
+            long deadline = android.os.SystemClock.elapsedRealtime() + 18000L;
+            String readyJs = "(()=>{const u=new URL(location.href);"
+                    + "if(u.hostname!=='www.google.com'||u.pathname!=='/search'||"
+                    + "u.searchParams.get('q')!==" + JSONObject.quote(question) + ")return false;"
+                    + "const t=document.body?document.body.innerText:'';"
+                    + "return t.includes('AI Mode response is ready')||"
+                    + "t.includes('Odpowiedź trybu AI jest gotowa');})()";
+            while (android.os.SystemClock.elapsedRealtime() < deadline) {
+                CountDownLatch checked = new CountDownLatch(1);
+                AtomicReference<String> ready = new AtomicReference<>("false");
+                scenario.onActivity(activity ->
+                    view(activity).evaluateJavascript(readyJs, value -> {
+                        ready.set(value);
+                        checked.countDown();
+                    }));
+                if (checked.await(750, TimeUnit.MILLISECONDS) && "true".equals(ready.get())) break;
+                Thread.sleep(350);
+            }
             CountDownLatch snapReady = new CountDownLatch(1);
             AtomicReference<String> raw = new AtomicReference<>("null");
             String js = "(()=>JSON.stringify({"
