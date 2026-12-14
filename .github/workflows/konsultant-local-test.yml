@@ -1,0 +1,35 @@
+name: Konsultant local model compatibility
+on:
+  push:
+    branches: [test/konsultant-local-models-1214]
+    paths:
+      - '.github/workflows/konsultant-local-test.yml'
+      - 'plugins/google-ai-konsultant/local_opinion.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, smol, lfm]
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '100'
+      HF_HUB_DISABLE_PROGRESS_BARS: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: plugins/google-ai-konsultant
+      - name: Prepare CPU dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          .venv/bin/pip install -q transformers==4.57.3 accelerate==1.12.0
+      - name: Test offline adapter with fixed Polish prompts
+        run: .venv/bin/python plugins/google-ai-konsultant/local_opinion.py ${{ matrix.model }} --test
