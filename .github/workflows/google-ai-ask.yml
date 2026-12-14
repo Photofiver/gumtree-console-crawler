@@ -41,30 +41,50 @@ jobs:
             const {hasAuthenticatedGoogleAnswer} = require(process.env.GITHUB_WORKSPACE + '/phone_google_ask/google_ai_receipt_guard.js');
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const {data} = await github.rest.actions.listWorkflowRuns({
-              owner, repo, workflow_id: 'google-ai-warm-watchdog.yml', status: 'in_progress', per_page: 20
-            });
-            const warm = data.workflow_runs.some(r =>
-              r.event === 'schedule' || r.event === 'workflow_dispatch' ||
-              (r.event === 'issues' && r.display_title?.startsWith('[google-warm-start]'))
-            );
-            if (!warm) {
-              core.setOutput('served', 'false');
-              return;
-            }
             const fast = context.payload.issue.title.startsWith('[google-ask] [fast] ');
-            const until = Date.now() + (fast ? 15000 : context.payload.issue.title.startsWith('[consult]') ? 720000 : 180000);
-            while (Date.now() < until) {
+            const consult = context.payload.issue.title.startsWith('[consult]');
+            // A live WebView can use up to 53s and is retried once. A 15s
+            // deadline launched a fresh emulator even while that work continued.
+            const maxWait = fast ? 125000 : consult ? 720000 : 180000;
+            const hasWarmRun = async () => {
+              const {data} = await github.rest.actions.listWorkflowRuns({
+                owner, repo, workflow_id: 'google-ai-warm-watchdog.yml', status: 'in_progress', per_page: 20
+              });
+              return data.workflow_runs.some(run =>
+                run.event === 'schedule' || run.event === 'workflow_dispatch' ||
+                (run.event === 'issues' && run.display_title?.startsWith('[google-warm-start]'))
+              );
+            };
+            const answered = async () => {
               const {data: comments} = await github.rest.issues.listComments({
                 owner, repo, issue_number: context.issue.number, per_page: 100
               });
-              if (hasAuthenticatedGoogleAnswer(comments, context.payload.issue)) {
-                core.setOutput('served', 'true');
-                core.info('Authenticated Google AI review received; skipped cold Android startup.');
-                return;
+              return hasAuthenticatedGoogleAnswer(comments, context.payload.issue);
+            };
+            const markServed = () => {
+              core.setOutput('served', 'true');
+              core.info('Authenticated Google AI answer received; skipped cold Android startup.');
+            };
+            // A worker might have answered before this workflow even started.
+            if (await answered()) return markServed();
+            if (await hasWarmRun()) {
+              const until = Date.now() + maxWait;
+              let nextHealthCheck = Date.now() + 10000;
+              while (Date.now() < until) {
+                await new Promise(resolve => setTimeout(resolve, fast ? 1500 : 6500));
+                if (await answered()) return markServed();
+                if (Date.now() >= nextHealthCheck) {
+                  if (!(await hasWarmRun())) {
+                    core.info('Warm worker ended before answering.');
+                    break;
+                  }
+                  nextHealthCheck = Date.now() + 10000;
+                }
               }
-              await new Promise(resolve => setTimeout(resolve, fast ? 1500 : 6500));
+              // Handle replies arriving around the last liveness check.
+              if (await answered()) return markServed();
             }
+            core.info('No authenticated warm answer; starting the isolated fallback.');
             core.setOutput('served', 'false');
       - name: Regression checks for consultation and idea exploration
         if: ${{ (github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[consult]')) && steps.warm.outputs.served != 'true' }}
