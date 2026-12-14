@@ -30,7 +30,7 @@ import java.nio.charset.StandardCharsets;
  * No GitHub token, user cookies, or secrets are passed to page Javascript.
  */
 public final class GoogleAiWarmActivity extends Activity {
-    private static final long POLL_MS = 350;
+    private static final long POLL_MS = 150;
     private static final long MAX_ANSWER_MS = 45000;
     private static final String AI_URL = "https://www.google.com/search?udm=50&hl=pl";
     private static final String SNAPSHOT_JS =
@@ -165,7 +165,16 @@ public final class GoogleAiWarmActivity extends Activity {
         }
     }
 
+    private long lastPulse;
     private void tick() {
+        long now = System.currentTimeMillis() / 1000L;
+        if (now - lastPulse >= 5) {
+            try (FileOutputStream stream = new FileOutputStream(
+                    new File(getExternalFilesDir(null), "ui-heartbeat"))) {
+                stream.write(Long.toString(now).getBytes(StandardCharsets.US_ASCII));
+                lastPulse = now;
+            } catch (Exception ignored) { /* retry on next tick */ }
+        }
         try {
             if (activeId.isEmpty()) {
                 JSONObject request = readJson(commandFile);
