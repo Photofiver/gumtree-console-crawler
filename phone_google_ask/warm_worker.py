@@ -7,6 +7,7 @@ Only accept requests opened by the repository owner; never print issue bodies.
 import argparse
 import base64
 import hashlib
+import http.client
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -33,6 +34,45 @@ INSTRUMENT = [
 
 _queue_etag = None
 _queue_delay = 1.0
+_queue_connection = None
+
+
+def poll_queue(path, headers):
+    """Reuse TLS for conditional, read-only GitHub polls. Never retry writes."""
+    global _queue_connection, _queue_delay, _queue_etag
+    for attempt in range(2):
+        if _queue_connection is None:
+            _queue_connection = http.client.HTTPSConnection("api.github.com", timeout=6)
+        try:
+            _queue_connection.request("GET", "/repos/" + REPO + path, headers=headers)
+            res = _queue_connection.getresponse()
+            raw = res.read()
+            break
+        except (OSError, http.client.HTTPException) as exc:
+            _queue_connection.close()
+            _queue_connection = None
+            if attempt:
+                raise OSError("queue connection unavailable") from exc
+    if res.status not in (200, 304):
+        raise HTTPError(ROOT + path, res.status, res.reason, res.headers, None)
+    if res.status == 304 and "X-RateLimit-Remaining" not in res.headers:
+        return []
+    remaining = int(res.headers.get("X-RateLimit-Remaining", "0"))
+    if res.status == 200:
+        _queue_etag = res.headers.get("ETag")
+    # Use a short interval only if conditional polling is supported.
+    # Keep headroom for posting results and recovery.
+    if remaining < 150 and res.headers.get("X-RateLimit-Reset"):
+        seconds = max(0, int(res.headers["X-RateLimit-Reset"]) - time.time())
+        _queue_delay = max(6, min(90, seconds / max(1, remaining - 30)))
+    elif not _queue_etag:
+        _queue_delay = 1 if remaining > 800 else 6
+    elif remaining > 200:
+        _queue_delay = 0.4
+    else:
+        _queue_delay = 6
+    return [] if res.status == 304 else json.loads(raw)
+
 
 
 def api(method, path, payload=None, *, conditional=False):
@@ -51,20 +91,13 @@ def api(method, path, payload=None, *, conditional=False):
             **({"Content-Type": "application/json"} if body is not None else {}),
         },
     )
-    try:
-        with urlopen(req, timeout=20) as resp:
-            data = resp.read()
-            result = json.loads(data) if data else None
-            if conditional:
-                _queue_etag = resp.headers.get("ETag")
-                remaining = int(resp.headers.get("X-RateLimit-Remaining", "0"))
-                _queue_delay = 1.0 if _queue_etag and remaining > 200 else 6.0
-            return result
-    except HTTPError as exc:
-        if conditional and exc.code == 304:
-            exc.close()
-            return []
-        raise
+    if conditional:
+        if method != "GET":
+            raise ValueError("Queue polling must be read only")
+        return poll_queue(path, dict(req.header_items()))
+    with urlopen(req, timeout=20) as resp:
+        data = resp.read()
+        return json.loads(data) if data else None
 
 
 def is_ours(issue, test_mode):
@@ -246,7 +279,7 @@ def ask_persistent_webview(question):
                       elapsed, "webview_ms=", report.get("elapsedMs"),
                       flush=True)
                 return report
-        time.sleep(0.15)
+        time.sleep(0.10)
     raise RuntimeError("Persistent Google AI WebView did not return an answer within 53s")
 
 
@@ -369,8 +402,12 @@ def review_consult(issue):
 
 
 def handle(issue):
+    received = time.time()
+    start = time.monotonic()
     number = issue["number"]
-    if is_answered(issue):
+    fast = issue["title"].startswith("[google-ask] [fast] ")
+    # A fresh question with zero comments needs only the final duplicate check.
+    if (not fast or issue.get("comments") != 0) and is_answered(issue):
         return False
     if issue["title"].startswith("[consult]"):
         try:
@@ -430,6 +467,13 @@ def handle(issue):
     # Recheck to avoid duplicating a reply while the original per-issue workflow runs.
     if is_answered(issue):
         return True
+    if fast and issue.get("created_at") and "AI RESPONSE READY: True" in text:
+        created = datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00"))
+        picked = round((received - created.timestamp()) * 1000)
+        work = round((time.monotonic() - start) * 1000)
+        header, sep, tail = text.rpartition("\nAI RESPONSE READY:")
+        if sep:
+            text = (header + f"\nPICKUP_APPROX_MS: {picked}\nWORKER_MS: {work}" + sep + tail)
     api("POST", "/issues/" + str(number) + "/comments", {"body": text[:58000]})
     print("Posted Google AI result to issue #", number, flush=True)
     return True
@@ -490,7 +534,7 @@ def main():
                 if handle(issue):
                     active_until = time.monotonic() + 180
                 seen.add(number)
-            delay = _queue_delay if time.monotonic() < active_until else max(2, _queue_delay)
+            delay = _queue_delay if time.monotonic() < active_until else max(1.25, _queue_delay)
             if time.monotonic() - last_ping >= 300:
                 print("Warm browser watchdog heartbeat", datetime.now(timezone.utc).isoformat(), flush=True)
                 last_ping = time.monotonic()
