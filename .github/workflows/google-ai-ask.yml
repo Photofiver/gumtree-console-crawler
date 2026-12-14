@@ -19,6 +19,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            phone_google_ask
+            android_browser
+            plugins/google-ai-konsultant
       - name: Load the canonical revision issue for dispatched reviews
         id: hydrate
         if: github.event_name == 'workflow_dispatch'
@@ -67,7 +72,8 @@ jobs:
             };
             // A worker might have answered before this workflow even started.
             if (await answered()) return markServed();
-            if (await hasWarmRun()) {
+            let live = await hasWarmRun();
+            if (live) {
               const until = Date.now() + maxWait;
               let nextHealthCheck = Date.now() + 10000;
               while (Date.now() < until) {
@@ -75,6 +81,7 @@ jobs:
                 if (await answered()) return markServed();
                 if (Date.now() >= nextHealthCheck) {
                   if (!(await hasWarmRun())) {
+                    live = false;
                     core.info('Warm worker ended before answering.');
                     break;
                   }
@@ -83,6 +90,18 @@ jobs:
               }
               // Handle replies arriving around the last liveness check.
               if (await answered()) return markServed();
+            }
+            // The existing watchdog checks running AND queued sessions before
+            // dispatch. This also covers gaps between scheduled renewals.
+            if (!live && fast && context.payload.issue.user.login === owner) {
+              try {
+                await github.rest.actions.createWorkflowDispatch({
+                  owner, repo, workflow_id: 'google-ai-session-watchdog.yml',
+                  ref: context.payload.repository.default_branch
+                });
+              } catch (error) {
+                core.warning('Warm session check unavailable: ' + error.status);
+              }
             }
             core.info('No authenticated warm answer; starting the isolated fallback.');
             core.setOutput('served', 'false');
