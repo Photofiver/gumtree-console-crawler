@@ -162,6 +162,39 @@ def start_persistent_webview():
     raise RuntimeError("Persistent Google AI Mode page did not finish prewarming")
 
 
+def ensure_android():
+    """Bound recovery of a lost ADB connection or a crashed WebView."""
+    def adb(*args):
+        return subprocess.run(["adb", *args], capture_output=True, text=True,
+                              timeout=4, check=True).stdout.strip()
+    package = "com.photofiver.phonebrowser"
+    for attempt in range(2):
+        try:
+            # The timestamp comes from the UI thread, not the runner clock.
+            status = adb("shell", "date +%s; cat " + APP_FILES + "ui-heartbeat")
+            now, tick = map(int, status.split())
+            if 0 <= now - tick <= 20:
+                return
+        except (OSError, subprocess.SubprocessError, ValueError):
+            pass
+        if attempt == 0:
+            print("No fresh UI heartbeat; checking Android connection", flush=True)
+            try:
+                adb("reconnect", "offline")
+            except (OSError, subprocess.SubprocessError):
+                pass
+            time.sleep(1)
+    try:
+        adb("shell", "am", "force-stop", package)
+        adb("shell", "rm", "-f", *[APP_FILES + f for f in (
+            "google-ai-warm-ready.json", "google-ai-warm-command.json",
+            "google-ai-warm-result.json", "ui-heartbeat")])
+        start_persistent_webview()
+    except (OSError, subprocess.SubprocessError, RuntimeError) as exc:
+        # Break out of the poll loop, so the watchdog can replace a dead VM.
+        raise SystemExit("Android recovery failed: " + type(exc).__name__) from exc
+
+
 def ask_persistent_webview(question):
     """Send one question to the SAME running WebView over adb files.
 
@@ -213,13 +246,18 @@ def ask_persistent_webview(question):
                       elapsed, "webview_ms=", report.get("elapsedMs"),
                       flush=True)
                 return report
-        time.sleep(0.35)
+        time.sleep(0.15)
     raise RuntimeError("Persistent Google AI WebView did not return an answer within 53s")
 
 
 def ask_emulator(question):
     if os.environ.get("GOOGLE_AI_PERSISTENT_WEBVIEW") == "1":
-        return ask_persistent_webview(question)
+        try:
+            return ask_persistent_webview(question)
+        except (OSError, subprocess.SubprocessError) as exc:
+            print("ADB request failed:", type(exc).__name__, flush=True)
+            ensure_android()
+            return ask_persistent_webview(question)
     encoded = base64.b64encode(question.encode("utf-8")).decode("ascii")
     path = APP_FILES + "google-ai-ask-result.json"
     subprocess.run(["adb", "shell", "rm", "-f", path], timeout=15, check=True)
@@ -409,10 +447,14 @@ def main():
     started = datetime.now(timezone.utc)
     seen = set()
     last_ping = 0
+    health_at = 0
     active_until = time.monotonic() + 120
     print("Google AI warm Android session started, max duration", args.runtime_minutes, "minutes", flush=True)
     while time.monotonic() < deadline:
         delay = 6.0
+        if os.environ.get("GOOGLE_AI_PERSISTENT_WEBVIEW") == "1" and time.monotonic() >= health_at:
+            ensure_android()
+            health_at = time.monotonic() + 12
         try:
             if args.test_issue:
                 issue = api("GET", "/issues/" + str(args.test_issue))
@@ -424,18 +466,22 @@ def main():
             # GitHub is a transport and continuity controller only.
             # Research and revisions belong to ChatGPT; only Google AI reviews
             # a ChatGPT-authored [consult] packet in this worker.
-            issues = api("GET", "/issues?state=open&sort=created&direction=desc&per_page=50",
-                         conditional=True)
+            path = "/issues?state=open&sort=created&direction=desc&per_page="
+            issues = api("GET", path + "5", conditional=True)
+            if issues and (not seen or not any(i["number"] in seen for i in issues)):
+                issues = api("GET", path + "50")
             cutoff = started - timedelta(minutes=15)
             for issue in reversed(issues):
                 if (not is_ours(issue, False) or "pull_request" in issue or
                         issue["title"].startswith("[auto-research]")):
+                    seen.add(issue["number"])
                     continue
                 number = issue["number"]
                 if number in seen:
                     continue
                 created = datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00"))
                 if created < cutoff:
+                    seen.add(number)
                     continue
                 # handle() authenticates comments before and after each request.
                 if time.monotonic() + 150 >= deadline:
@@ -444,8 +490,7 @@ def main():
                 if handle(issue):
                     active_until = time.monotonic() + 180
                 seen.add(number)
-            if time.monotonic() < active_until:
-                delay = _queue_delay
+            delay = _queue_delay if time.monotonic() < active_until else max(2, _queue_delay)
             if time.monotonic() - last_ping >= 300:
                 print("Warm browser watchdog heartbeat", datetime.now(timezone.utc).isoformat(), flush=True)
                 last_ping = time.monotonic()
