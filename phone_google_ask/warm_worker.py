@@ -100,6 +100,61 @@ def api(method, path, payload=None, *, conditional=False):
         return json.loads(data) if data else None
 
 
+# During active conversations, also read the latest issue nodes directly.
+# Use the ordinary list as the source of truth for audits and catch-up.
+_recent_after = 0.0
+_recent_calls = []
+_RECENT = """query Recent($owner:String!, $repo:String!) {
+  rateLimit { remaining }
+  repository(owner:$owner, name:$repo) {
+    issues(first:3, states:[OPEN], orderBy:{field:CREATED_AT,direction:DESC}) {
+      nodes { number title body createdAt author { login } comments { totalCount } }
+    }
+  }
+}"""
+
+
+def recent_fast(seen):
+    global _recent_after
+    now = time.monotonic()
+    if now < _recent_after:
+        return []
+    while _recent_calls and _recent_calls[0] <= now - 3600:
+        _recent_calls.pop(0)
+    if len(_recent_calls) >= 480:
+        return []
+    _recent_calls.append(now)
+    _recent_after = now + 0.95
+    req = Request("https://api.github.com/graphql",
+                  data=json.dumps({"query": _RECENT, "variables": {
+                      "owner": OWNER, "repo": REPO.split("/", 1)[1]}}).encode(),
+                  headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json",
+                           "User-Agent": "google-ai-warm-worker"})
+    try:
+        with urlopen(req, timeout=3) as response:
+            answer = json.load(response)
+        if answer.get("errors"):
+            _recent_after = now + 3600
+            print("Recent issue query unavailable; using REST", flush=True)
+            return []
+        data = answer["data"]
+        if data["rateLimit"]["remaining"] < 250:
+            _recent_after = now + 3600
+        nodes = data["repository"]["issues"]["nodes"]
+        return [dict(number=i["number"], title=i["title"], body=i["body"],
+                     created_at=i["createdAt"], comments=i["comments"]["totalCount"],
+                     user=i["author"] or {}, direct=True)
+                for i in nodes if i["number"] not in seen and
+                i["title"].startswith("[google-ask] [fast] ") and
+                (i.get("author") or {}).get("login", "").lower() == OWNER.lower()]
+    except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
+        _recent_after = now + 120
+        if isinstance(exc, HTTPError) and exc.code in (403, 429):
+            _recent_after = now + 3600
+        print("Recent issue check failed:", type(exc).__name__, flush=True)
+        return []
+
+
 def is_ours(issue, test_mode):
     if issue.get("user", {}).get("login", "").lower() != OWNER.lower():
         return False
@@ -473,7 +528,8 @@ def handle(issue):
         work = round((time.monotonic() - start) * 1000)
         header, sep, tail = text.rpartition("\nAI RESPONSE READY:")
         if sep:
-            text = (header + f"\nPICKUP_APPROX_MS: {picked}\nWORKER_MS: {work}" + sep + tail)
+            route = "direct" if issue.get("direct") else "list"
+            text = (header + f"\nQUEUE_ROUTE: {route}\nPICKUP_APPROX_MS: {picked}\nWORKER_MS: {work}" + sep + tail)
     api("POST", "/issues/" + str(number) + "/comments", {"body": text[:58000]})
     print("Posted Google AI result to issue #", number, flush=True)
     return True
@@ -493,6 +549,7 @@ def main():
     last_ping = 0
     health_at = 0
     active_until = time.monotonic() + 120
+    direct_until = active_until
     print("Google AI warm Android session started, max duration", args.runtime_minutes, "minutes", flush=True)
     while time.monotonic() < deadline:
         delay = 6.0
@@ -514,6 +571,10 @@ def main():
             issues = api("GET", path + "5", conditional=True)
             if issues and (not seen or not any(i["number"] in seen for i in issues)):
                 issues = api("GET", path + "50")
+            if time.monotonic() < direct_until and _queue_delay < 6:
+                known = seen.union(i["number"] for i in issues)
+                if not any(i["number"] not in seen and is_ours(i, False) for i in issues):
+                    issues = recent_fast(known) + issues
             cutoff = started - timedelta(minutes=15)
             for issue in reversed(issues):
                 if (not is_ours(issue, False) or "pull_request" in issue or
@@ -533,6 +594,8 @@ def main():
                 print("Checking issue #", number, "using warm emulator", flush=True)
                 if handle(issue):
                     active_until = time.monotonic() + 180
+                    if issue["title"].startswith("[google-ask] [fast] "):
+                        direct_until = time.monotonic() + 50
                 seen.add(number)
             delay = _queue_delay if time.monotonic() < active_until else max(1.25, _queue_delay)
             if time.monotonic() - last_ping >= 300:
