@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "review": "realistic",
-  "path": "social_videos/story-parts/new-ai-cat-20261212-s10-christmas-gold-ornament/shot90.mp4",
-  "sha256": "4ddff0908c4eadd158cbe6f52147315e51811cf33d3b3f74d4434beb3b2b6f35",
-  "caption": "One gold bauble, one very serious inspector. #AIGenerated #AICat #ChristmasCats",
-  "generator": "Upsizo (Wan 2.2; portrait crop and blurred background, native motion)"
+  "path": "social_videos/story-parts/new-ai-cat-20261214-s10-christmas-paper-snowflake/shot90.mp4",
+  "sha256": "285edaa0115cfc8fca4cb1af9c97718e6e813be2b484aae30134cedc7493c743",
+  "caption": "One snowflake, one very curious cat. #AIGenerated #AICat #ChristmasCats",
+  "generator": "Rendastic 1.0 (free text-to-video, native motion; muted) "
 }
