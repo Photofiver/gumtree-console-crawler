@@ -327,6 +327,12 @@
       "attempted_at": "2026-12-14T16:26:25.273172+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b2018b41dbe0d41261c1e3a"
+    },
+    "f590c305e63e1e0ae4bad9b7ce38d94ff20c5e42c1277f5c0c572c7c7b076f06": {
+      "source": "social_videos/story-parts/new-ai-cat-20261215-s10-christmas-green-present/shot90.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261215-s10-christmas-green-present/shot90.mp4",
+      "attempted_at": "2026-12-15T09:16:19.446615+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
