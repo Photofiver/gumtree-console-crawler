@@ -332,7 +332,8 @@
       "source": "social_videos/story-parts/new-ai-cat-20261215-s10-christmas-green-present/shot90.mp4",
       "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261215-s10-christmas-green-present/shot90.mp4",
       "attempted_at": "2026-12-15T09:16:19.446615+00:00",
-      "status": "attempt_reserved_before_network_call"
+      "status": "submitted_to_buffer",
+      "buffer_post_id": "6b2105668c694ca8127181bb"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
