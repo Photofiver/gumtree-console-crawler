@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-16T09:53:16.677155Z",
+  "generated_at_utc": "2026-12-16T15:15:41.112931Z",
   "followers": 14,
-  "followers_checked_at_utc": "2026-12-16T09:53:16.677155Z",
+  "followers_checked_at_utc": "2026-12-16T15:15:41.112931Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -343,10 +343,10 @@
         "likes": 3,
         "comments": 0,
         "shares": 0,
-        "views": 191,
+        "views": 192,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-16T09:53:16.677155Z"
+      "engagement_checked_at_utc": "2026-12-16T15:15:41.112931Z"
     },
     {
       "id": "6b2018b41dbe0d41261c1e3a",
@@ -358,10 +358,10 @@
         "likes": 5,
         "comments": 0,
         "shares": 0,
-        "views": 224,
+        "views": 225,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-16T09:53:16.677155Z"
+      "engagement_checked_at_utc": "2026-12-16T15:15:41.112931Z"
     },
     {
       "id": "6b1d008abc9ba00e32543141",
@@ -376,7 +376,7 @@
         "views": 202,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-16T09:53:16.677155Z"
+      "engagement_checked_at_utc": "2026-12-16T15:15:41.112931Z"
     },
     {
       "id": "6b1995d2af1bf3a80fb2fb0a",
@@ -391,7 +391,7 @@
         "views": 222,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-16T09:53:16.677155Z"
+      "engagement_checked_at_utc": "2026-12-16T15:15:41.112931Z"
     },
     {
       "id": "6b16f002d2b93f464cf26259",
@@ -403,10 +403,10 @@
         "likes": 5,
         "comments": 0,
         "shares": 0,
-        "views": 221,
+        "views": 222,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-16T09:53:16.677155Z"
+      "engagement_checked_at_utc": "2026-12-16T15:15:41.112931Z"
     },
     {
       "id": "6b1544f81c202fc1dc7e2107",
@@ -1049,11 +1049,11 @@
     "likes": 17,
     "comments": 0,
     "shares": 0,
-    "views": 1060,
+    "views": 1063,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-16T09:53:16.677155Z",
+    "last_checked_at_utc": "2026-12-16T15:15:41.112931Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
