@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-17T15:43:48.848156Z",
+  "generated_at_utc": "2026-12-17T20:00:20.783100Z",
   "followers": 14,
-  "followers_checked_at_utc": "2026-12-17T15:43:48.848156Z",
+  "followers_checked_at_utc": "2026-12-17T20:00:20.783100Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -359,10 +359,10 @@
         "likes": 0,
         "comments": 0,
         "shares": 0,
-        "views": 7,
+        "views": 8,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-17T15:43:48.848156Z"
+      "engagement_checked_at_utc": "2026-12-17T20:00:20.783100Z"
     },
     {
       "id": "6b2105668c694ca8127181bb",
@@ -377,7 +377,7 @@
         "views": 195,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-17T15:43:48.848156Z"
+      "engagement_checked_at_utc": "2026-12-17T20:00:20.783100Z"
     },
     {
       "id": "6b2018b41dbe0d41261c1e3a",
@@ -392,7 +392,7 @@
         "views": 228,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-17T15:43:48.848156Z"
+      "engagement_checked_at_utc": "2026-12-17T20:00:20.783100Z"
     },
     {
       "id": "6b1d008abc9ba00e32543141",
@@ -407,7 +407,7 @@
         "views": 202,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-17T15:43:48.848156Z"
+      "engagement_checked_at_utc": "2026-12-17T20:00:20.783100Z"
     },
     {
       "id": "6b1995d2af1bf3a80fb2fb0a",
@@ -416,13 +416,13 @@
       "sent_at_utc": "2026-12-09T17:56:10.085Z",
       "concept": "shot90",
       "engagement": {
-        "likes": 4,
+        "likes": 0,
         "comments": 0,
         "shares": 0,
-        "views": 222,
+        "views": 0,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-17T15:43:48.848156Z"
+      "engagement_checked_at_utc": "2026-12-17T20:00:20.783100Z"
     },
     {
       "id": "6b16f002d2b93f464cf26259",
@@ -1077,14 +1077,14 @@
   "views_30d": null,
   "notes": "Only actual Buffer status=sent counts as published. Follower numbers are public-profile snapshots; missing data is shown as stale, not invented.",
   "engagement": {
-    "likes": 12,
+    "likes": 8,
     "comments": 0,
     "shares": 0,
-    "views": 854,
+    "views": 633,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-17T15:43:48.848156Z",
+    "last_checked_at_utc": "2026-12-17T20:00:20.783100Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
