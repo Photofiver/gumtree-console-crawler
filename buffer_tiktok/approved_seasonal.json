@@ -1,7 +1,8 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "review": "realistic",
-  "path": "social_videos/story-parts/new-ai-cat-20261216-s10-christmas-warm-lantern/shot00.mp4",
-  "sha256": "89c5b486d93ae81ea1dba812f9e62cd92584bb68d02092efd758bb21e4351e14",
-  "caption": "The lantern inspector is making holiday rounds. #AIGenerated #AICat #ChristmasCats"
+  "path": "social_videos/story-parts/new-ai-cat-20261218-s10-christmas-gingerbread-shape/shot00.mp4",
+  "sha256": "fd19ed5dc8322195acf32a8aee7c8ed03ff95190664960ce298aa74eb45292db",
+  "caption": "The gingerbread guard takes its job very seriously. #AIGenerated #AICat #ChristmasCats",
+  "generator": "Hugging Face Spaces / mastaP wan22-remix-sfw-t2v (Wan 2.2)"
 }
