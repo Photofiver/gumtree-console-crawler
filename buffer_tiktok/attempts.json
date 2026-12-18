@@ -341,8 +341,14 @@
       "attempted_at": "2026-12-16T23:12:26.240756+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b231add55ab2eb5f0284a5a"
+    },
+    "fd19ed5dc8322195acf32a8aee7c8ed03ff95190664960ce298aa74eb45292db": {
+      "source": "social_videos/story-parts/new-ai-cat-20261218-s10-christmas-gingerbread-shape/shot00.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261218-s10-christmas-gingerbread-shape/shot00.mp4",
+      "attempted_at": "2026-12-18T23:09:28.712758+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
-  "buffer_channel_last_verified_utc": "2026-12-16T23:12:26.240756+00:00"
+  "buffer_channel_last_verified_utc": "2026-12-18T23:09:28.712758+00:00"
 }
