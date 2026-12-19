@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-19T18:42:59.572435Z",
+  "generated_at_utc": "2026-12-19T19:53:22.917410Z",
   "followers": 15,
-  "followers_checked_at_utc": "2026-12-19T18:42:59.572435Z",
+  "followers_checked_at_utc": "2026-12-19T19:53:22.917410Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -387,10 +387,10 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
-        "views": 254,
+        "views": 255,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T18:42:59.572435Z"
+      "engagement_checked_at_utc": "2026-12-19T19:53:22.917410Z"
     },
     {
       "id": "6b25bd2cf769fff11511820f",
@@ -405,7 +405,7 @@
         "views": 11,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T18:42:59.572435Z"
+      "engagement_checked_at_utc": "2026-12-19T19:53:22.917410Z"
     },
     {
       "id": "6b231add55ab2eb5f0284a5a",
@@ -420,7 +420,7 @@
         "views": 8,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T18:42:59.572435Z"
+      "engagement_checked_at_utc": "2026-12-19T19:53:22.917410Z"
     },
     {
       "id": "6b2105668c694ca8127181bb",
@@ -435,7 +435,7 @@
         "views": 197,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T18:42:59.572435Z"
+      "engagement_checked_at_utc": "2026-12-19T19:53:22.917410Z"
     },
     {
       "id": "6b2018b41dbe0d41261c1e3a",
@@ -450,7 +450,7 @@
         "views": 228,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T18:42:59.572435Z"
+      "engagement_checked_at_utc": "2026-12-19T19:53:22.917410Z"
     },
     {
       "id": "6b1d008abc9ba00e32543141",
@@ -1138,11 +1138,11 @@
     "likes": 10,
     "comments": 0,
     "shares": 0,
-    "views": 698,
+    "views": 699,
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-19T18:42:59.572435Z",
+    "last_checked_at_utc": "2026-12-19T19:53:22.917410Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
