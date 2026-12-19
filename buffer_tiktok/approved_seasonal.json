@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "review": "realistic",
-  "path": "social_videos/story-parts/new-ai-cat-20261218-s10-christmas-gingerbread-shape/shot00.mp4",
-  "sha256": "fd19ed5dc8322195acf32a8aee7c8ed03ff95190664960ce298aa74eb45292db",
-  "caption": "The gingerbread guard takes its job very seriously. #AIGenerated #AICat #ChristmasCats",
-  "generator": "Hugging Face Spaces / mastaP wan22-remix-sfw-t2v (Wan 2.2)"
+  "path": "social_videos/story-parts/new-ai-cat-20261219-s10-christmas-gold-bauble/shot90.mp4",
+  "sha256": "68253532df3e68d56056a7722207e0e719c2041e7cbc7407233492ed6b8f4dd5",
+  "caption": "The gold bauble has passed the stare test. #AIGenerated #AICat #ChristmasCats",
+  "generator": "Upsizo / Wan 2.2 (Modal free tier)"
 }
