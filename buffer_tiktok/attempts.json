@@ -348,6 +348,12 @@
       "attempted_at": "2026-12-18T23:09:28.712758+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b25bd2cf769fff11511820f"
+    },
+    "68253532df3e68d56056a7722207e0e719c2041e7cbc7407233492ed6b8f4dd5": {
+      "source": "social_videos/story-parts/new-ai-cat-20261219-s10-christmas-gold-bauble/shot90.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261219-s10-christmas-gold-bauble/shot90.mp4",
+      "attempted_at": "2026-12-19T09:15:35.350196+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
