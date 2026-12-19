@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-19T08:26:25.516918Z",
+  "generated_at_utc": "2026-12-19T09:16:04.622999Z",
   "followers": 14,
-  "followers_checked_at_utc": "2026-12-19T08:26:25.516918Z",
+  "followers_checked_at_utc": "2026-12-19T09:16:04.622999Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -364,9 +364,9 @@
   ],
   "posted_confirmed": 49,
   "posted_24h": 1,
-  "pending": 0,
+  "pending": 1,
   "failed": 0,
-  "posting_status_checked_at_utc": "2026-12-18T23:31:23.052602Z",
+  "posting_status_checked_at_utc": "2026-12-19T09:16:04.622999Z",
   "platform_data_quality": "verified_latest_available",
   "videos": [
     {
@@ -382,7 +382,7 @@
         "views": 8,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T08:26:25.516918Z"
+      "engagement_checked_at_utc": "2026-12-19T09:16:04.622999Z"
     },
     {
       "id": "6b231add55ab2eb5f0284a5a",
@@ -397,7 +397,7 @@
         "views": 8,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T08:26:25.516918Z"
+      "engagement_checked_at_utc": "2026-12-19T09:16:04.622999Z"
     },
     {
       "id": "6b2105668c694ca8127181bb",
@@ -412,7 +412,7 @@
         "views": 195,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T08:26:25.516918Z"
+      "engagement_checked_at_utc": "2026-12-19T09:16:04.622999Z"
     },
     {
       "id": "6b2018b41dbe0d41261c1e3a",
@@ -427,7 +427,7 @@
         "views": 228,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T08:26:25.516918Z"
+      "engagement_checked_at_utc": "2026-12-19T09:16:04.622999Z"
     },
     {
       "id": "6b1d008abc9ba00e32543141",
@@ -442,7 +442,7 @@
         "views": 203,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-19T08:26:25.516918Z"
+      "engagement_checked_at_utc": "2026-12-19T09:16:04.622999Z"
     },
     {
       "id": "6b1995d2af1bf3a80fb2fb0a",
@@ -1103,6 +1103,15 @@
         "saves": null
       },
       "engagement_checked_at_utc": "2026-11-17T00:08:39.220316Z"
+    },
+    {
+      "id": "6b264b39d0c4ec9f2a4cddf5",
+      "status": "sending",
+      "url": null,
+      "sent_at_utc": null,
+      "concept": "shot90",
+      "engagement": null,
+      "engagement_checked_at_utc": null
     }
   ],
   "planned_slots_per_day": 15,
@@ -1119,7 +1128,7 @@
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-19T08:26:25.516918Z",
+    "last_checked_at_utc": "2026-12-19T09:16:04.622999Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
