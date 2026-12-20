@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-20T04:45:09.551416Z",
+  "generated_at_utc": "2026-12-20T05:14:58.088512Z",
   "followers": 15,
-  "followers_checked_at_utc": "2026-12-20T04:45:09.551416Z",
+  "followers_checked_at_utc": "2026-12-20T05:14:58.088512Z",
   "followers_source": "public_tiktok_profile",
   "follower_history": [
     {
@@ -394,7 +394,7 @@
         "views": 255,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-20T04:45:09.551416Z"
+      "engagement_checked_at_utc": "2026-12-20T05:14:58.088512Z"
     },
     {
       "id": "6b25bd2cf769fff11511820f",
@@ -409,7 +409,7 @@
         "views": 12,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-20T04:45:09.551416Z"
+      "engagement_checked_at_utc": "2026-12-20T05:14:58.088512Z"
     },
     {
       "id": "6b231add55ab2eb5f0284a5a",
@@ -424,7 +424,7 @@
         "views": 8,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-20T04:45:09.551416Z"
+      "engagement_checked_at_utc": "2026-12-20T05:14:58.088512Z"
     },
     {
       "id": "6b2105668c694ca8127181bb",
@@ -439,7 +439,7 @@
         "views": 198,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-20T04:45:09.551416Z"
+      "engagement_checked_at_utc": "2026-12-20T05:14:58.088512Z"
     },
     {
       "id": "6b2018b41dbe0d41261c1e3a",
@@ -454,7 +454,7 @@
         "views": 228,
         "saves": null
       },
-      "engagement_checked_at_utc": "2026-12-20T04:45:09.551416Z"
+      "engagement_checked_at_utc": "2026-12-20T05:14:58.088512Z"
     },
     {
       "id": "6b1d008abc9ba00e32543141",
@@ -1146,7 +1146,7 @@
     "saves": null,
     "videos_monitored": 5,
     "videos_recent_confirmed": 5,
-    "last_checked_at_utc": "2026-12-20T04:45:09.551416Z",
+    "last_checked_at_utc": "2026-12-20T05:14:58.088512Z",
     "source": "public_tiktok_video_html",
     "can_identify_likers_or_commenters": false
   }
