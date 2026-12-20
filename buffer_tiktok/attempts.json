@@ -360,7 +360,8 @@
       "source": "social_videos/story-parts/new-ai-cat-20261220-s10-christmas-cosy-mitten/shot90.mp4",
       "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261220-s10-christmas-cosy-mitten/shot90.mp4",
       "attempted_at": "2026-12-20T09:21:16.436221+00:00",
-      "status": "attempt_reserved_before_network_call"
+      "status": "submitted_to_buffer",
+      "buffer_post_id": "6b279e0e425e7504c4947263"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
