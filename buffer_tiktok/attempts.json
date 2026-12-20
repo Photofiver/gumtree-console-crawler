@@ -355,8 +355,14 @@
       "attempted_at": "2026-12-19T09:15:35.350196+00:00",
       "status": "submitted_to_buffer",
       "buffer_post_id": "6b264b39d0c4ec9f2a4cddf5"
+    },
+    "20d9ea9497a7e01af59133f66b0845b949949062d1b369823578965a43fe5295": {
+      "source": "social_videos/story-parts/new-ai-cat-20261220-s10-christmas-cosy-mitten/shot90.mp4",
+      "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261220-s10-christmas-cosy-mitten/shot90.mp4",
+      "attempted_at": "2026-12-20T09:21:16.436221+00:00",
+      "status": "attempt_reserved_before_network_call"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
-  "buffer_channel_last_verified_utc": "2026-12-18T23:09:28.712758+00:00"
+  "buffer_channel_last_verified_utc": "2026-12-20T09:21:16.436221+00:00"
 }
