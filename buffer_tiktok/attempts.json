@@ -367,7 +367,8 @@
       "source": "social_videos/story-parts/new-ai-cat-20261221-s10-christmas-wrapping-paper/shot90.mp4",
       "ready_url": "https://raw.githubusercontent.com/Photofiver/gumtree-console-crawler/main/social_videos/story-parts/new-ai-cat-20261221-s10-christmas-wrapping-paper/shot90.mp4",
       "attempted_at": "2026-12-21T17:16:47.623471+00:00",
-      "status": "attempt_reserved_before_network_call"
+      "status": "submitted_to_buffer",
+      "buffer_post_id": "6b295f02187740d85a375e22"
     }
   },
   "buffer_channel_id": "6afab1b2ece6dfde5fe0ac41",
