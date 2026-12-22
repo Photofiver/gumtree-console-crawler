@@ -1,0 +1,29 @@
+{
+  "generated_with": [
+    "Lightricks/LTX-2.5",
+    "Lightricks/ltx-video-distilled",
+    "Lightricks/ltx-video-distilled"
+  ],
+  "unique_original_shots": 3,
+  "no_repeated_or_looped_footage": true,
+  "original_text_to_video": true,
+  "no_stock_footage": true,
+  "no_added_text_or_subtitles": true,
+  "no_audio_verified": true,
+  "concept": "settles onto a windowsill and tracks one natural drift of snow outside",
+  "cat_appearance": "red long-haired cat with amber eyes",
+  "environment_style": "warm honey-colored timber details",
+  "content_variety_cycle_slots": 6800,
+  "caption": "The best seat in the house is taken. What should we call this very serious expert? #AICat #ChristmasCats #HolidayCats #AIGenerated",
+  "prompt": "Photorealistic phone footage of one naturally moving red long-haired cat with amber eyes, in a quiet home with warm honey-colored timber details. A few steady warm fairy lights and out-of-focus evergreen branches give the room a recognizable secular holiday look from the first frame. The cat settles onto a windowsill and tracks one natural drift of snow outside. Keep the decorations fixed in the background. Secular winter holiday styling only: no religious symbols, figures, worship, religious scenes or observances. Normal four-legged feline anatomy and movement; no human gestures, clothing or upright posture. Quiet natural motion at normal speed, centered portrait framing, locked camera at cat height, no angle or lighting changes. The same prop is present from the first frame to the last in the same place, shape and color. Nothing appears, vanishes, duplicates, or moves without visible physical contact. Fixed decorations and the named prop only. COMPLETELY SILENT. NO text, logos, people, flicker, subtitles, or animation. NO cartoon or synthetic toy-like fur.",
+  "utc_day": "20261222",
+  "scheduled_slot": 10,
+  "validation": {
+    "seconds": 12.08,
+    "fps": 25.0,
+    "width": 720,
+    "height": 1280,
+    "audio_streams": 0,
+    "bytes": 1106326
+  }
+}
