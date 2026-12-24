@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "review": "realistic",
-  "path": "social_videos/story-parts/new-ai-cat-20261223-s10-christmas-velvet-cushion/shot00.mp4",
-  "sha256": "02772cb5b46d914a1a526be0c8b15c7ae62a38d8e4f7b53354dccdc3201af6b2",
-  "caption": "A velvet cushion under the Christmas lights is the perfect spot. #AIGenerated #AICat #ChristmasCats",
-  "generator": "mastaP/wan22-remix-sfw-t2v (Wan 2.2, free)"
+  "path": "social_videos/story-parts/new-ai-cat-20261224-s10-christmas-under-the-tree/shot00.mp4",
+  "sha256": "ddce91af9494c13a7b506a3eefd34983615e1f99b9459055555fd2bfa3240c6d",
+  "caption": "A quiet moment under the Christmas tree. #AIGenerated #AICat #ChristmasCats",
+  "generator": "Lightricks/ltx-video-distilled (free)"
 }
