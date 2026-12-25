@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "review": "realistic",
-  "path": "social_videos/story-parts/new-ai-cat-20261224-s10-christmas-under-the-tree/shot00.mp4",
-  "sha256": "ddce91af9494c13a7b506a3eefd34983615e1f99b9459055555fd2bfa3240c6d",
-  "caption": "A quiet moment under the Christmas tree. #AIGenerated #AICat #ChristmasCats",
-  "generator": "Lightricks/ltx-video-distilled (free)"
+  "path": "social_videos/story-parts/new-ai-cat-20261225-s10-christmas-christmas-morning/shot00.mp4",
+  "sha256": "b1c1b0dce68a946b764230984bd38943f5d6ff83d863a8f8c47c121d45016f0e",
+  "caption": "Happy holidays from the smallest member of the gift team. #AIGenerated #AICat #ChristmasCats",
+  "generator": "mastaP/wan22-remix-sfw-t2v (free)"
 }
